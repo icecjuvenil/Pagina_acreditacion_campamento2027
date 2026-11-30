@@ -5,12 +5,11 @@
  */
 
 const API_CAMPAMENTO =
-   // "https://api.icec.cl";
     "https://api.icec.cl";
 
-// Funcion que prepara la comunicacion entre formulario y API    
+// Funcion que prepara la comunicacion entre formulario y API
 async function enviarRegistroCampamento(datos) {
-    
+
     // Obtener el token de verificación de Cloudflare Turnstile
     const tokenTurnstile = window.turnstile?.getResponse();
 
@@ -23,7 +22,7 @@ async function enviarRegistroCampamento(datos) {
     // Incluir el token en los datos enviados al backend
     datos.turnstileToken = tokenTurnstile;
 
-    
+
 const respuesta = await fetch(
     `${API_CAMPAMENTO}/api/registro`,
     {
@@ -164,6 +163,77 @@ if (
     actualizarSeccionAcompanantes();
 }
 
+/* ==================================================
+   2.1. ACREDITACIÓN DE LÍDERES SIN CORREO
+   ================================================== */
+
+const casillaLiderSinCorreo =
+    document.getElementById("liderSinCorreo");
+
+const campoCorreoLider =
+    document.getElementById("correo");
+
+const campoContrasenaLider =
+    document.getElementById("contrasena");
+
+const contenedorCodigoLider =
+    document.getElementById("contenedorCodigoLider");
+
+const campoCodigoLider =
+    document.getElementById("codigoLiderRegistro");
+
+function actualizarModoLiderSinCorreo() {
+
+    const esLiderSinCorreo =
+        casillaLiderSinCorreo.checked;
+
+    // Correo electrónico
+    campoCorreoLider.disabled = esLiderSinCorreo;
+    campoCorreoLider.required = !esLiderSinCorreo;
+
+    // Contraseña
+    campoContrasenaLider.disabled = esLiderSinCorreo;
+    campoContrasenaLider.required = !esLiderSinCorreo;
+
+    // Mostrar u ocultar el código de líder
+    contenedorCodigoLider.hidden = !esLiderSinCorreo;
+    campoCodigoLider.disabled = !esLiderSinCorreo;
+    campoCodigoLider.required = esLiderSinCorreo;
+
+    if (esLiderSinCorreo) {
+
+        campoCorreoLider.value = "";
+        campoContrasenaLider.value = "";
+
+        // La acreditación especial es individual.
+        seleccionAcompanantes.value = "no";
+        seleccionAcompanantes.disabled = true;
+
+    } else {
+
+        campoCodigoLider.value = "";
+        seleccionAcompanantes.disabled = false;
+
+    }
+
+    actualizarSeccionAcompanantes();
+}
+
+if (
+    casillaLiderSinCorreo &&
+    campoCorreoLider &&
+    campoContrasenaLider &&
+    contenedorCodigoLider &&
+    campoCodigoLider &&
+    seleccionAcompanantes
+) {
+    casillaLiderSinCorreo.addEventListener(
+        "change",
+        actualizarModoLiderSinCorreo
+    );
+
+    actualizarModoLiderSinCorreo();
+}
 
 /* ==================================================
    3. FECHA, EDAD, TELÉFONO Y VALOR
@@ -509,6 +579,28 @@ if (formularioAcreditacion) {
             const datosRegistro = Object.fromEntries(
                 datosFormulario.entries()
             );
+            // Identificar la acreditación especial de líder sin correo.
+datosRegistro.liderSinCorreo =
+    casillaLiderSinCorreo?.checked === true;
+
+if (datosRegistro.liderSinCorreo) {
+
+    datosRegistro.codigoLiderRegistro =
+        campoCodigoLider.value.trim();
+
+    // La acreditación del líder será exclusivamente individual.
+    datosRegistro.tieneAcompanantes = "no";
+
+    // No enviar correo ni contraseña.
+    delete datosRegistro.correo;
+    delete datosRegistro.contrasena;
+
+} else {
+
+    // No enviar el código especial en una acreditación normal.
+    delete datosRegistro.codigoLiderRegistro;
+
+}
 
             // El backend espera un valor booleano.
             datosRegistro.confirmaInformacion =
@@ -533,6 +625,22 @@ if (formularioAcreditacion) {
                     );
                 }
 
+                                // Finalizar exclusivamente la acreditación de líderes sin correo.
+                if (
+                    resultado.liderSinCorreo === true &&
+                    resultado.beneficioLider === true &&
+                    resultado.pago === "APROBADO"
+                ) {
+                    sessionStorage.removeItem("personaPrincipalCampamento");
+                    sessionStorage.removeItem("acompanantesCampamento");
+                    sessionStorage.removeItem("pagoCampamento");
+
+                    alert("¡Acreditación de líder realizada correctamente!");
+
+                    window.location.href = "index.html";
+                    return;
+                }
+
                 // Crear una copia para el resumen de pago.
                 const datosPersonaPrincipal = {
                     ...datosRegistro,
@@ -543,6 +651,7 @@ if (formularioAcreditacion) {
                 delete datosPersonaPrincipal.contrasena;
                 delete datosPersonaPrincipal.turnstileToken;
                 delete datosPersonaPrincipal["cf-turnstile-response"];
+                delete datosPersonaPrincipal.codigoLiderRegistro;
 
                 sessionStorage.setItem(
                     "personaPrincipalCampamento",

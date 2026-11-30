@@ -62,7 +62,7 @@
                 Acreditación
             </a>
 
-          
+
 
         </nav>
 
@@ -163,33 +163,68 @@
 
                     <div class="campos-grid">
 
-                        <!-- Correo electrónico -->
-                        <div class="campo">
+                    <!-- Correo electrónico -->
+                    <div class="campo">
 
-                            <label for="correo">
-                                Correo electrónico
-                                <span class="obligatorio" aria-hidden="true">*</span>
-                            </label>
+                        <label for="correo">
+                            Correo electrónico
+                            <span class="obligatorio" aria-hidden="true">*</span>
+                        </label>
 
-                            <div class="control-campo">
+                        <div class="control-campo">
 
-                                <span
-                                    class="icono-campo"
-                                    aria-hidden="true">
-                                    ✉
-                                </span>
+                            <span
+                                class="icono-campo"
+                                aria-hidden="true">
+                                ✉
+                            </span>
 
-                                <input
-                                    type="email"
-                                    id="correo"
-                                    name="correo"
-                                    autocomplete="email"
-                                    placeholder="tucorreo@ejemplo.cl"
-                                    required>
-
-                            </div>
+                            <input
+                                type="email"
+                                id="correo"
+                                name="correo"
+                                autocomplete="email"
+                                placeholder="tucorreo@ejemplo.cl"
+                                required>
 
                         </div>
+
+                        <!-- Opción especial para líderes sin correo -->
+                        <div id="opcion-lider-sin-correo">
+
+                            <label class="casilla-confirmacion">
+
+                                <input
+                                    type="checkbox"
+                                    id="liderSinCorreo"
+                                    name="liderSinCorreo">
+
+                                <span>
+                                    Soy líder y no poseo correo electrónico
+                                </span>
+
+                            </label>
+
+                        </div>
+
+                        <!-- Código especial de líder -->
+                        <div id="contenedorCodigoLider" hidden>
+
+                            <label for="codigoLiderRegistro">
+                                Código de líder
+                            </label>
+
+                            <input
+                                type="password"
+                                id="codigoLiderRegistro"
+                                name="codigoLiderRegistro"
+                                placeholder="Ingresa tu código de líder"
+                                autocomplete="off"
+                                disabled>
+
+                        </div>
+
+                    </div>
 
                         <!-- Contraseña -->
                         <div class="campo">
@@ -691,7 +726,7 @@
 </fieldset>
 
 
-                
+
 
                 <!-- ==============================================
                      CONTACTO DE EMERGENCIA
@@ -906,9 +941,11 @@
                     <!-- Verificación de seguridad Cloudflare Turnstile -->
                     <div
                         class="cf-turnstile"
-                        data-sitekey="0x4AAAAAAFsHJQwPGsRUwZEf">
-                    </div-->
-                    
+                        data-sitekey="0x4AAAAAAFsHJQwPGsRUwZEf"
+                        >
+                    </div>
+
+
 
                     <button
                         type="submit"

@@ -225,6 +225,13 @@ function validarDatos(datos) {
     return "Los datos enviados no son válidos.";
   }
 
+  // Identificar la modalidad especial de líder sin correo.
+const esLiderSinCorreo =
+  datos.liderSinCorreo === true;
+
+if (!esLiderSinCorreo) {
+
+  // Validación normal del correo electrónico.
   const correo = limpiar(datos.correo);
 
   if (
@@ -234,6 +241,7 @@ function validarDatos(datos) {
     return "Correo electrónico no válido.";
   }
 
+  // Validación normal de la contraseña.
   if (
     typeof datos.contrasena !== "string" ||
     datos.contrasena.length < 8 ||
@@ -242,6 +250,25 @@ function validarDatos(datos) {
     return "La contraseña debe tener entre 8 y 128 caracteres.";
   }
 
+} else {
+
+  // Solicitar el código para autorizar el registro sin correo.
+  const codigoLider = datos.codigoLiderRegistro;
+
+  if (
+    typeof codigoLider !== "string" ||
+    codigoLider.trim().length === 0 ||
+    codigoLider.length > 128
+  ) {
+    return "Debes ingresar el código de líder.";
+  }
+
+  // Esta modalidad es exclusivamente individual.
+  if (datos.tieneAcompanantes !== "no") {
+    return "La acreditación sin correo es exclusivamente individual.";
+  }
+
+}
   if (!textoValido(datos.nombreCompleto, 150)) {
     return "Nombre completo no válido.";
   }
@@ -724,7 +751,7 @@ async function verificarTurnstile(
       };
     }
 
-  
+
 const HOSTNAMES_PERMITIDOS = [
   "localhost",
   "pagina-acreditacion-campamento2027.pages.dev",
@@ -776,9 +803,58 @@ async function registrarParticipante(datos, env) {
       mensaje: error
     }, 400);
   }
+// Modalidad especial de acreditación sin correo.
+const esLiderSinCorreo =
+  datos.liderSinCorreo === true;
 
-  const correo =
-    limpiar(datos.correo).toLowerCase();
+if (esLiderSinCorreo) {
+
+  // Comprobar que el beneficio esté configurado.
+  if (!env.CLAVE_LIDER) {
+    return responder({
+      mensaje: "El beneficio de líder no está configurado."
+    }, 503);
+  }
+
+  // Comparar el código ingresado con el código del servidor.
+  const codificador = new TextEncoder();
+
+  const [hashIngresado, hashCorrecto] =
+    await Promise.all([
+      crypto.subtle.digest(
+        "SHA-256",
+        codificador.encode(datos.codigoLiderRegistro)
+      ),
+      crypto.subtle.digest(
+        "SHA-256",
+        codificador.encode(env.CLAVE_LIDER)
+      )
+    ]);
+
+  const bytesIngresados = new Uint8Array(hashIngresado);
+  const bytesCorrectos = new Uint8Array(hashCorrecto);
+
+  let diferencia = 0;
+
+  for (let i = 0; i < bytesIngresados.length; i++) {
+    diferencia |= bytesIngresados[i] ^ bytesCorrectos[i];
+  }
+
+  if (diferencia !== 0) {
+    return responder({
+      mensaje: "El código de líder es incorrecto."
+    }, 400);
+  }
+
+}
+  // Generar credenciales internas para líderes sin correo.
+const correo = esLiderSinCorreo
+  ? `lider-${crypto.randomUUID()}@campamento.invalid`
+  : limpiar(datos.correo).toLowerCase();
+
+const contrasenaRegistro = esLiderSinCorreo
+  ? crypto.randomUUID() + crypto.randomUUID()
+  : datos.contrasena;
 
   const rut = normalizarRut(datos.rut);
 
@@ -816,8 +892,8 @@ async function registrarParticipante(datos, env) {
   }
 
   const hash = await crearHashContrasena(
-    datos.contrasena
-  );
+  contrasenaRegistro
+);
 
   const monto = calcularAcreditacion(
     datos.fechaNacimiento
@@ -970,10 +1046,25 @@ async function registrarParticipante(datos, env) {
       ).bind(
         monto,
         correo
-      )
+      ),
+
+      // BENEFICIO EXCLUSIVO PARA LÍDERES SIN CORREO
+      ...(esLiderSinCorreo ? [
+        env.DB.prepare(
+          `UPDATE participantes
+           SET beneficio_lider = 1,
+               valor_acreditacion = 0
+           WHERE usuario_id = (
+             SELECT id
+             FROM usuarios
+             WHERE correo = ?
+           )`
+        ).bind(correo)
+      ] : [])
+
     ]);
 
-    
+
 const usuarioCreado = await env.DB.prepare(
   `SELECT id
    FROM usuarios
@@ -995,10 +1086,20 @@ const tokenSesion = await crearTokenSesion(
 return respuestaConCookie({
   mensaje: "Inscripción registrada correctamente.",
   estado: "REGISTRADA",
-  montoTotal: monto,
-  pago: "PENDIENTE",
+
+  montoTotal: esLiderSinCorreo ? 0 : monto,
+
+  pago: esLiderSinCorreo
+    ? "APROBADO"
+    : "PENDIENTE",
+
+  liderSinCorreo: esLiderSinCorreo,
+
+  beneficioLider: esLiderSinCorreo,
+
   acompanantesPendientes:
     datos.tieneAcompanantes === "si"
+
 }, 201, crearCookieSesion(tokenSesion));
 
 
@@ -1044,7 +1145,7 @@ function obtenerHeadersCORS(request) {
     return {};
   }
 
-  
+
 return {
   "Access-Control-Allow-Origin": origen,
   "Access-Control-Allow-Methods":
@@ -1470,7 +1571,7 @@ async function manejarSolicitud(request, env) {
 
 
 
-  
+
   // ==========================================
   // CANCELAR INSCRIPCIÓN - ADMINISTRADORES
   // ==========================================
@@ -1511,7 +1612,7 @@ async function manejarSolicitud(request, env) {
     );
   }
 
-  
+
   // ==========================================
   // CONSULTAR COMPROBANTE ADMINISTRATIVO
   // ==========================================
@@ -1532,7 +1633,7 @@ async function manejarSolicitud(request, env) {
     );
   }
 
-  
+
   // ==========================================
   // COMPROBANTES DE PAGOS EN EFECTIVO
   // SOLO ADMINISTRADORES
@@ -1591,7 +1692,7 @@ async function manejarSolicitud(request, env) {
     );
   }
 
-  
+
 
   if (url.pathname === "/api/admin/pagos") {
     return manejarPagosAdmin(
@@ -1806,7 +1907,7 @@ async function manejarSolicitud(request, env) {
       }, 500);
     }
   }
-  
+
   // ==========================================
   // CUPOS PÚBLICOS DEL CAMPAMENTO
   // ==========================================
