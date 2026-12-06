@@ -48,7 +48,7 @@
         new Date(2026, 10, 6, 0, 0, 0);
 
     const fechaFinAcreditacion =
-        new Date(2026, 11, 6, 23, 59, 59);
+        new Date(2026, 11, 15, 23, 59, 59);
 
     const fechaInicioCampamento =
         new Date(2027, 0, 8, 19, 30, 0);
