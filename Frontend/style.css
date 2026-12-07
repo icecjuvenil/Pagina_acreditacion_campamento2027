@@ -8129,3 +8129,260 @@ body:has(#formulario-nueva-contrasena)
         width: 100%;
     }
 }
+
+/* ==================================================
+   EXPORTACIÓN PDF DEL MAPA DE HABITACIONES
+   ================================================== */
+
+/* Botón de exportación */
+
+.pagina-piezas .acciones-mapa-piezas {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.pagina-piezas .boton-exportar-piezas {
+    padding: 10px 18px;
+    color: #ffffff;
+    background-color: var(--verde-profundo);
+    border: 1px solid var(--verde-profundo);
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.pagina-piezas .boton-exportar-piezas:hover {
+    background-color: var(--verde-intermedio);
+}
+
+.pagina-piezas .boton-exportar-piezas[hidden] {
+    display: none !important;
+}
+
+
+/* ==================================================
+   FORMATO DE IMPRESIÓN ADMINISTRATIVA
+   ================================================== */
+
+@media print {
+
+    @page {
+        size: A4 portrait;
+        margin: 8mm;
+    }
+
+    body.pagina-piezas:has(
+        #boton-exportar-piezas:not([hidden]):not(:disabled)
+    ) {
+        background: #ffffff !important;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    /* Ocultar elementos innecesarios */
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    :is(
+        .encabezado,
+        .cabecera-piezas,
+        .selector-participante-pieza,
+        #mensaje-seleccion-pieza,
+        .resumen-seleccion-pieza,
+        .volver-desde-piezas,
+        #boton-exportar-piezas,
+        .leyenda-piezas
+    ) {
+        display: none !important;
+    }
+
+    /* Contenedores principales */
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    :is(.contenido-piezas, .seccion-mapa-piezas) {
+        width: 100% !important;
+        max-width: none;
+        margin: 0;
+        padding: 0 !important;
+        background: #ffffff;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        overflow: visible;
+    }
+
+    /* Título del informe */
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    .seccion-mapa-piezas::before {
+        content: "CAMPAMENTO ICEC 2027";
+        display: block;
+        margin-bottom: 3mm;
+        color: #163a16;
+        text-align: center;
+        font-size: 18pt;
+        font-weight: 800;
+    }
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    .encabezado-mapa-piezas {
+        flex-direction: row;
+        align-items: center;
+        margin-bottom: 3mm;
+    }
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    #titulo-mapa-piezas {
+        font-size: 12pt;
+    }
+
+    /* Conservar las cinco columnas originales */
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    #mapa-piezas {
+        display: grid !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        gap: 2mm;
+        padding: 2mm;
+        background: #ffffff;
+        border: 1px solid #cccccc;
+        border-radius: 3mm;
+    }
+
+    /* Habitaciones */
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    .tarjeta-pieza {
+        min-height: 0 !important;
+        height: auto !important;
+        padding: 2mm !important;
+        opacity: 1 !important;
+        color: #222222 !important;
+        background: #ffffff !important;
+        border: 1px solid #999999 !important;
+        border-radius: 2mm;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        overflow: visible !important;
+    }
+
+    /* Colores según disponibilidad */
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    .tarjeta-pieza.habitacion-verde {
+        background: #edf6e9 !important;
+        border-color: #82a978 !important;
+    }
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    .tarjeta-pieza.habitacion-amarilla {
+        background: #fff5d9 !important;
+        border-color: #c9a44c !important;
+    }
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    .tarjeta-pieza.habitacion-roja {
+        background: #f9e6e6 !important;
+        border-color: #bd7777 !important;
+    }
+
+    /* Código de habitación */
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    .tarjeta-pieza .codigo-pieza {
+        min-width: 0;
+        min-height: 0;
+        padding: 1mm 2mm;
+        margin-bottom: 1mm;
+        background: #163a16 !important;
+        color: #ffffff !important;
+        font-size: 9pt;
+    }
+
+    /* Nombre de habitación */
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    .tarjeta-pieza .nombre-pieza {
+        margin-bottom: 1mm;
+        color: #163a16 !important;
+        font-size: 9pt;
+        line-height: 1.2;
+    }
+
+    /* Capacidad y disponibilidad */
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    .tarjeta-pieza :is(.capacidad-pieza, .estado-pieza) {
+        margin: 0 0 1mm;
+        padding: 0;
+        color: #333333 !important;
+        background: transparent !important;
+        font-size: 7.5pt;
+        line-height: 1.2;
+        white-space: normal;
+    }
+
+    /* Nombres de los ocupantes */
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    .tarjeta-pieza .lista-ocupantes-pieza {
+        display: flex !important;
+        flex-direction: column;
+        width: 100%;
+        gap: 1mm;
+        margin-top: 1mm;
+        padding: 1mm 0 0;
+        border-top: 1px solid #cccccc;
+        overflow: visible;
+        max-height: none;
+    }
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    .lista-ocupantes-pieza :is(strong, span) {
+        color: #222222 !important;
+        font-size: 8pt !important;
+        line-height: 1.2;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+    }
+
+    /* Habitaciones anchas */
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    .pieza-ancha {
+        grid-column: span 2 !important;
+    }
+
+    /* Pasillos */
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    .pasillo-mapa-piezas {
+        grid-column: 1 / -1 !important;
+        min-height: 7mm !important;
+        padding: 1mm;
+        background: #eeeeee !important;
+        color: #555555;
+        border-radius: 1mm;
+        font-size: 8pt;
+        break-inside: avoid;
+    }
+
+    /* Baño no utilizable */
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    .baño-piezas {
+        min-height: 0 !important;
+        padding: 2mm;
+        background: #eeeeee !important;
+        color: #555555;
+        font-size: 8pt;
+        break-inside: avoid;
+    }
+}

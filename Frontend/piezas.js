@@ -310,6 +310,25 @@ if (resumenInscripcion.esAdministrador === true) {
             contador.textContent =
                 `${disponibles} cupos disponibles`;
         }
+// ==========================================
+// EXPORTACIÓN PDF EXCLUSIVA PARA ADMINISTRADORES
+// ==========================================
+
+const botonExportar = document.getElementById(
+    "boton-exportar-piezas"
+);
+
+if (
+    botonExportar &&
+    resumenInscripcion.esAdministrador === true
+) {
+    botonExportar.hidden = false;
+    botonExportar.disabled = false;
+
+    botonExportar.addEventListener("click", () => {
+        window.print();
+    });
+}
 
     } catch (error) {
         console.error(error);
