@@ -225,7 +225,38 @@
 
             </div>
 
+<!-- Buscador de ocupantes de habitaciones -->
 
+<div class="buscador-ocupantes-piezas" hidden>
+
+    <label for="buscar-ocupante-pieza">
+        Buscar participante
+    </label>
+
+    <div class="campo-buscador-piezas">
+
+        <input
+            type="search"
+            id="buscar-ocupante-pieza"
+            placeholder="Escribe un nombre o apellido..."
+            autocomplete="off">
+
+        <button
+            type="button"
+            id="limpiar-busqueda-pieza">
+
+            Limpiar
+
+        </button>
+
+    </div>
+
+    <div
+        id="resultado-busqueda-pieza"
+        aria-live="polite">
+    </div>
+
+</div>
             <!-- ==================================================
                  DISTRIBUCIÓN DE LAS PIEZAS
                  ================================================== -->
