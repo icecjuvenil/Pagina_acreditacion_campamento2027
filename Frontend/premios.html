@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Configuración de la página y estilos compartidos del sitio. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premios Globos de Oro | ICEC Juvenil</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="pagina-informacion pagina-premios">
+
+    <!-- Encabezado con el logo oficial y un solo menú. -->
+    <header class="encabezado">
+        <a href="informacion.html" class="marca">
+            <img src="Logos/logo-elegidos.png" alt="Elegidos ICEC Juvenil">
+            <span>ICEC Juvenil</span>
+        </a>
+
+        <nav class="menu-principal" aria-label="Navegación de Premios">
+            <a href="informacion.html">Volver a Información</a>
+            <a href="premios.html" aria-current="page">Portada</a>
+            <a href="premios-votar.html">Votar</a>
+        </nav>
+    </header>
+
+    <main class="premios-contenido">
+
+    <!-- La portada tiene un solo fondo, definido en style.css. -->
+    <section class="premios-portada" aria-labelledby="titulo-premios">
+
+         <img
+            class="premios-portada-imagen"
+            src="Logos/trofeo 2.png"
+            alt="foto trofeo"
+        >
+
+        <!-- Título y acceso a la votación. -->
+        <div class="premios-portada-texto">
+            <p class="premios-portada-etiqueta">Campamento Juvenil ICEC 2027</p>
+
+            <h1 id="titulo-premios">Premios Globos de Oro</h1>
+
+            <p>Vota por quienes hacen especial nuestro campamento.</p>
+
+            <a class="premios-boton-votar" href="premios-votar.html">
+                Comenzar votación
+            </a>
+        </div>
+
+    </section>
+
+</main>
+</body>
+</html>
