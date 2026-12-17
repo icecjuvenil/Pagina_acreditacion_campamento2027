@@ -302,6 +302,95 @@ const selectorVotante = document.getElementById("premios-votante");
 const botonEmpezar = document.getElementById("premios-empezar");
 const tarjetaPregunta = titulo.closest("section");
 
+// ==================================================
+// CARGAR NOMINADOS DESDE CLOUDFLARE D1
+// ==================================================
+
+async function cargarNominados() {
+
+    campo.disabled = true;
+    lista.disabled = true;
+    siguiente.disabled = true;
+
+    campo.placeholder = "Cargando nominados...";
+
+    try {
+
+        const respuesta = await fetch(
+            "https://api.icec.cl/api/premios/nominados",
+            {
+                credentials: "include",
+                cache: "no-store"
+            }
+        );
+
+        if (!respuesta.ok) {
+            throw new Error(
+                "No fue posible consultar los nominados."
+            );
+        }
+
+        const datos = await respuesta.json();
+
+        if (
+            datos.estado !== "OK" ||
+            !Array.isArray(datos.nominados) ||
+            datos.nominados.length === 0
+        ) {
+            throw new Error(
+                "No hay nominados disponibles."
+            );
+        }
+
+        // Conservar la opción inicial del selector.
+        lista.replaceChildren(opcionInicial);
+
+        // Incorporar los nominados de D1.
+        for (const persona of datos.nominados) {
+
+            lista.add(
+                new Option(
+                    persona.nombreCompleto,
+                    persona.id
+                )
+            );
+
+        }
+
+        lista.value = "";
+        lista.hidden = true;
+
+        campo.disabled = false;
+        lista.disabled = false;
+
+        campo.placeholder =
+            "Escribe o selecciona un nombre";
+
+        console.log(
+            "Nominados cargados:",
+            datos.nominados.length
+        );
+
+        return true;
+
+    } catch (error) {
+
+        console.error(
+            "Error al cargar nominados:",
+            error
+        );
+
+        campo.placeholder =
+            "No se pudieron cargar los nominados";
+
+        campo.disabled = true;
+        lista.disabled = true;
+        siguiente.disabled = true;
+
+        return false;
+    }
+}
+
 // Cargar los votantes de la inscripción asociada a la sesión.
 async function cargarVotantesDeLaInscripcion() {
     selectorVotante.disabled = true;
@@ -351,14 +440,27 @@ async function cargarVotantesDeLaInscripcion() {
         for (const { persona, tipo } of personas) {
             const nacimiento = persona?.fechaNacimiento;
 
-            if (
-                !persona?.id ||
-                persona.beneficioLider === true ||
-                !/^\d{4}-\d{2}-\d{2}$/.test(nacimiento ?? "") ||
-                nacimiento > fechaLimiteNacimiento
-            ) {
-                continue;
-            }
+            const lideresVotantes = [
+    33, 29, 68, 67, 44, 45,
+    34, 24, 27, 22, 35
+];
+
+if (
+    !persona?.id ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(nacimiento ?? "") ||
+    nacimiento > fechaLimiteNacimiento
+) {
+    continue;
+}
+
+// Excluir líderes que no estén autorizados para votar.
+if (
+    tipo === "participante" &&
+    persona.beneficioLider === true &&
+    !lideresVotantes.includes(Number(persona.id))
+) {
+    continue;
+}
 
             const etiqueta = tipo === "participante"
                 ? "Participante principal"
@@ -380,7 +482,18 @@ async function cargarVotantesDeLaInscripcion() {
             return;
         }
 
-        aviso.remove();
+        // Cargar nominados antes de comenzar la votación.
+aviso.textContent = "Cargando nominados...";
+
+const nominadosCargados = await cargarNominados();
+
+if (!nominadosCargados) {
+    aviso.textContent =
+        "No pudimos cargar los nominados. Recarga la página para volver a intentar.";
+    return;
+}
+
+aviso.remove();
 
         if (votantesHabilitados.length === 1) {
             selectorVotante.value = votantesHabilitados[0].value;
