@@ -349,11 +349,17 @@ async function cargarNominados() {
         for (const persona of datos.nominados) {
 
             lista.add(
-                new Option(
-                    persona.nombreCompleto,
-                    persona.id
-                )
-            );
+    new Option(
+        persona.nombreCompleto
+            .trim()
+            .toLocaleLowerCase("es-CL")
+            .replace(/(^|[\s'-])(\p{L})/gu,
+    (_, separador, letra) =>
+        separador + letra.toLocaleUpperCase("es-CL")
+),
+        persona.id
+    )
+);
 
         }
 
