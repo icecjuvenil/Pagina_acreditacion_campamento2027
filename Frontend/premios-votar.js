@@ -212,6 +212,113 @@ for (const [indice, categoria] of preguntas.entries()) {
 
 }
 
+// ==================================================
+// REGISTRAR VOTOS DEFINITIVAMENTE EN D1
+// ==================================================
+
+let enviandoVotos = false;
+
+async function confirmarVotacion() {
+
+    // Evitar envíos simultáneos.
+    if (enviandoVotos) {
+        return;
+    }
+
+    if (
+        !selectorVotante.value ||
+        !modoVotacion ||
+        votos.length !== preguntas.length ||
+        preguntas.some((_, indice) => !votos[indice])
+    ) {
+        alert("Debes completar todas las preguntas.");
+        return;
+    }
+
+    enviandoVotos = true;
+
+    siguiente.disabled = true;
+    anterior.disabled = true;
+
+    siguiente.textContent = "Guardando votos...";
+
+    try {
+
+        const respuesta = await fetch(
+            "https://api.icec.cl/api/premios/votar",
+            {
+                method: "POST",
+
+                credentials: "include",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    modo: modoVotacion,
+                    votanteId: selectorVotante.value,
+                    votos: [...votos]
+                })
+            }
+        );
+
+        const datos = await respuesta.json();
+
+        // Si ya votó o cambió la modalidad,
+        // actualizar el estado desde el servidor.
+        if (respuesta.status === 409) {
+
+            alert(
+                datos.mensaje ||
+                "El estado de la votación ha cambiado."
+            );
+
+            window.location.reload();
+            return;
+        }
+
+        if (
+            !respuesta.ok ||
+            datos.estado !== "OK" ||
+            datos.cantidadVotos !== preguntas.length
+        ) {
+            throw new Error(
+                datos.mensaje ||
+                "No fue posible registrar los votos."
+            );
+        }
+
+        // Mostrar el agradecimiento únicamente
+        // después de guardar correctamente en D1.
+        finalizarPrueba();
+
+        siguiente.disabled = false;
+
+    } catch (error) {
+
+        console.error(
+            "Error al confirmar votación:",
+            error
+        );
+
+        alert(
+            error.message ||
+            "No pudimos guardar tus votos."
+        );
+
+        siguiente.textContent = "Confirmar mis votos";
+
+        siguiente.disabled = false;
+        anterior.disabled = false;
+
+    } finally {
+
+        enviandoVotos = false;
+
+    }
+}
+
 function finalizarPrueba() {
     votantesQueTerminaron.add(selectorVotante.value);
 
@@ -236,9 +343,18 @@ function finalizarPrueba() {
         copaCierre.className = "premios-copa-cierre";
 
 encabezadoResumen.replaceChildren(copaCierre, "¡Votación completada!");
+    if (modoVotacion === "PRUEBA") {
+
+    contenidoResumen.textContent =
+        "Tus votos de prueba fueron registrados correctamente. No serán contabilizados en los resultados oficiales.";
+
+} else {
+
     contenidoResumen.textContent = quedaAlguien
-        ? "Aún queda alguien por votar en tu inscripción."
-        : "Todas las personas habilitadas terminaron esta prueba.";
+        ? "Tus votos fueron registrados correctamente. Aún queda alguien por votar en tu inscripción."
+        : "¡Tus votos fueron registrados correctamente! Gracias por ser parte de los Premios Globos de Oro del Campamento ICEC 2027.";
+
+}
 
     anterior.hidden = true;
     siguiente.textContent = quedaAlguien
@@ -265,9 +381,9 @@ siguiente.addEventListener("click", () => {
     }
 
     if (etapa === "revision") {
-        finalizarPrueba();
-        return;
-    }
+    confirmarVotacion();
+    return;
+}
 
     if (!lista.value) return;
 
@@ -398,119 +514,196 @@ async function cargarNominados() {
 }
 
 // Cargar los votantes de la inscripción asociada a la sesión.
+// Modalidad autorizada por el servidor.
+let modoVotacion = null;
+
+// Consultar los votantes habilitados desde el backend.
 async function cargarVotantesDeLaInscripcion() {
+
     selectorVotante.disabled = true;
     botonEmpezar.disabled = true;
 
     const aviso = document.createElement("p");
+
     aviso.setAttribute("role", "status");
-    aviso.textContent = "Cargando tu inscripción…";
+    aviso.textContent = "Verificando tu inscripción…";
+
     selectorVotante.after(aviso);
 
-    const host = window.location.hostname;
-    const esLocal = host === "localhost" || host === "127.0.0.1";
-    const api = esLocal ? `http://${host}:8787` : "https://api.icec.cl";
-
     try {
-        const respuesta = await fetch(`${api}/api/resumen`, {
-            credentials: "include",
-        });
+
+        const respuesta = await fetch(
+            "https://api.icec.cl/api/premios/estado",
+            {
+                credentials: "include",
+                cache: "no-store"
+            }
+        );
 
         if (respuesta.status === 401) {
-            aviso.textContent = "Inicia sesión para consultar tu inscripción.";
+
+            aviso.textContent =
+                "Debes iniciar sesión para votar.";
+
             return;
         }
 
         if (!respuesta.ok) {
-            throw new Error("No se pudo consultar la inscripción.");
+            throw new Error(
+                "No fue posible consultar la votación."
+            );
         }
 
         const datos = await respuesta.json();
 
-        if (datos.pago?.estado !== "APROBADO") {
-            aviso.textContent = "Tu inscripción debe estar aprobada para votar.";
+        if (
+            datos.estado !== "OK" ||
+            !["PRUEBA", "OFICIAL"].includes(datos.modo) ||
+            !Array.isArray(datos.votantes)
+        ) {
+            throw new Error(
+                "Respuesta de votación inválida."
+            );
+        }
+
+        modoVotacion = datos.modo;
+
+        // Comprobar si la votación está abierta.
+        if (!datos.abierta) {
+
+            aviso.textContent =
+                "La votación se encuentra cerrada.";
+
             return;
         }
 
-        const personas = [
-            { persona: datos.participante, tipo: "participante" },
-            ...(datos.acompanantes ?? []).map(persona => ({
-                persona,
-                tipo: "acompanante",
-            })),
-        ];
+        // Comprobar si existen votantes autorizados.
+        if (datos.votantes.length === 0) {
 
-        // Cumple 12 años a más tardar el 8 de enero de 2027.
-        const fechaLimiteNacimiento = "2015-01-08";
+            aviso.textContent =
+                "Tu inscripción no tiene personas habilitadas para votar.";
 
-        for (const { persona, tipo } of personas) {
-            const nacimiento = persona?.fechaNacimiento;
-
-            const lideresVotantes = [
-    33, 29, 68, 67, 44, 45,
-    34, 24, 27, 22, 35
-];
-
-if (
-    !persona?.id ||
-    !/^\d{4}-\d{2}-\d{2}$/.test(nacimiento ?? "") ||
-    nacimiento > fechaLimiteNacimiento
-) {
-    continue;
-}
-
-// Excluir líderes que no estén autorizados para votar.
-if (
-    tipo === "participante" &&
-    persona.beneficioLider === true &&
-    !lideresVotantes.includes(Number(persona.id))
-) {
-    continue;
-}
-
-            const etiqueta = tipo === "participante"
-                ? "Participante principal"
-                : "Acompañante joven";
-
-            selectorVotante.add(new Option(
-                `${persona.nombreCompleto} · ${etiqueta}`,
-                `${tipo}-${persona.id}`
-            ));
+            return;
         }
 
-        // Contar las opciones después de cargar los nombres.
-        const votantesHabilitados = Array.from(selectorVotante.options).filter(
-            opcion => opcion.value !== "" && !opcion.disabled
+        // Eliminar opciones anteriores.
+        selectorVotante.replaceChildren(
+            new Option("Selecciona una persona", "")
         );
 
-        if (votantesHabilitados.length === 0) {
-            aviso.textContent = "Tu inscripción no tiene personas habilitadas para votar.";
+        selectorVotante.options[0].disabled = true;
+        selectorVotante.options[0].selected = true;
+
+        votantesQueTerminaron.clear();
+
+        // Incorporar los votantes autorizados por el servidor.
+        for (const persona of datos.votantes) {
+
+            const nombre = persona.nombreCompleto
+                .trim()
+                .toLocaleLowerCase("es-CL")
+                .replace(
+                    /(^|[\s'-])(\p{L})/gu,
+                    (_, separador, letra) =>
+                        separador +
+                        letra.toLocaleUpperCase("es-CL")
+                );
+
+            const etiqueta = persona.yaVoto
+                ? `${nombre} · Ya votó`
+                : nombre;
+
+            const opcion = new Option(
+                etiqueta,
+                persona.id
+            );
+
+            opcion.disabled = persona.yaVoto === true;
+
+            selectorVotante.add(opcion);
+
+            if (persona.yaVoto) {
+                votantesQueTerminaron.add(persona.id);
+            }
+        }
+
+        const pendientes = datos.votantes.filter(
+            persona => !persona.yaVoto
+        );
+
+        // Si todos votaron, impedir una nueva votación.
+        if (pendientes.length === 0) {
+
+            aviso.textContent =
+                "¡Gracias por participar! Todas las personas habilitadas de tu inscripción ya votaron.";
+
             return;
         }
 
-        // Cargar nominados antes de comenzar la votación.
-aviso.textContent = "Cargando nominados...";
+        // Identificar visualmente la modalidad de prueba.
+        if (modoVotacion === "PRUEBA") {
 
-const nominadosCargados = await cargarNominados();
+            const indicador = document.createElement("p");
 
-if (!nominadosCargados) {
-    aviso.textContent =
-        "No pudimos cargar los nominados. Recarga la página para volver a intentar.";
-    return;
-}
+            indicador.textContent =
+                "⚠️ Modo de prueba — Los votos no serán contabilizados en la votación oficial.";
 
-aviso.remove();
+            indicador.style.cssText = `
+                background: #fff3cd;
+                color: #664d03;
+                padding: 12px;
+                border-radius: 8px;
+                text-align: center;
+                font-weight: 700;
+                margin-bottom: 16px;
+            `;
 
-        if (votantesHabilitados.length === 1) {
-            selectorVotante.value = votantesHabilitados[0].value;
+            pantallaVotante.before(indicador);
+        }
+
+        // Cargar nominados desde D1.
+        aviso.textContent = "Cargando nominados…";
+
+        const nominadosCargados =
+            await cargarNominados();
+
+        if (!nominadosCargados) {
+
+            aviso.textContent =
+                "No pudimos cargar los nominados. Recarga la página.";
+
+            return;
+        }
+
+        aviso.remove();
+
+        // Si solamente queda una persona, comenzar
+        // directamente con la primera pregunta.
+        if (pendientes.length === 1) {
+
+            selectorVotante.value = pendientes[0].id;
+
             pantallaVotante.hidden = true;
-            tarjetaPregunta.style.removeProperty("display");
+
+            tarjetaPregunta.style.removeProperty(
+                "display"
+            );
+
             return;
         }
 
         selectorVotante.disabled = false;
-    } catch {
-        aviso.textContent = "No pudimos cargar tu inscripción. Recarga la página para volver a intentar.";
+
+    } catch (error) {
+
+        console.error(
+            "Error al consultar votantes:",
+            error
+        );
+
+        aviso.textContent =
+            "No pudimos consultar la votación. Recarga la página.";
+
     }
 }
 

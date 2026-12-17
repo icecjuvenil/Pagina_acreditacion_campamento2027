@@ -17,7 +17,11 @@ import { manejarAcompanantes } from "./acompanantes-api.js";
 import { manejarBeneficioLider } from "./lideres-api.js";
 import { manejarComprobantes } from "./comprobantes-api.js";
 import { manejarResumen } from "./resumen-api.js";
-import { manejarPremiosNominados } from "./premios-api.js";
+import {
+    manejarPremiosNominados,
+    manejarPremiosEstado,
+    manejarPremiosVotar
+} from "./premios-api.js";
 import { manejarPagosAdmin } from "./admin-api.js";
 import { manejarValidacionPagoAdmin } from "./admin-validacion-api.js";
 import { manejarComprobanteEfectivoAdmin } from "./admin-efectivo-api.js";
@@ -1733,7 +1737,35 @@ if (url.pathname === "/api/premios/nominados") {
         }
     );
 }
+// ==========================================
+// PREMIOS GLOBOS DE ORO - ESTADO
+// ==========================================
 
+if (url.pathname === "/api/premios/estado") {
+    return manejarPremiosEstado(
+        request,
+        env,
+        {
+            usuarioDeSesion,
+            ORIGENES_PERMITIDOS
+        }
+    );
+}
+
+// ==========================================
+// PREMIOS GLOBOS DE ORO - REGISTRAR VOTOS
+// ==========================================
+
+if (url.pathname === "/api/premios/votar") {
+    return manejarPremiosVotar(
+        request,
+        env,
+        {
+            usuarioDeSesion,
+            ORIGENES_PERMITIDOS
+        }
+    );
+}
     // ==========================================
   // COMPROBANTES DE TRANSFERENCIA
   // ==========================================
