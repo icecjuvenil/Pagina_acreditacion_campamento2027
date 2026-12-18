@@ -1269,3 +1269,66 @@ export async function manejarPremiosConfiguracionAdmin(
         }, 500);
     }
 }
+// ==================================================
+// API - ESTADO PÚBLICO DE GLOBOS DE ORO
+// ==================================================
+
+export async function manejarPremiosEstadoPublico(
+    request,
+    env,
+    { ORIGENES_PERMITIDOS }
+) {
+
+    if (request.method !== "GET") {
+        return responder({
+            mensaje: "Método no permitido."
+        }, 405);
+    }
+
+    const origen = request.headers.get("Origin");
+
+    if (!ORIGENES_PERMITIDOS.includes(origen)) {
+        return responder({
+            mensaje: "Origen no autorizado."
+        }, 403);
+    }
+
+    if (!env.DB) {
+        return responder({
+            mensaje: "Base de datos no disponible."
+        }, 503);
+    }
+
+    try {
+
+        const configuracion = await env.DB.prepare(`
+            SELECT
+                modo,
+                oficial_abierta
+            FROM premios_configuracion
+            WHERE id = 1
+        `).first();
+
+        const abierta = Boolean(
+            configuracion &&
+            configuracion.modo === "OFICIAL" &&
+            Number(configuracion.oficial_abierta) === 1
+        );
+
+        return responder({
+            estado: "OK",
+            abierta
+        });
+
+    } catch (error) {
+
+        console.error(
+            "Error al consultar estado público de premios:",
+            error?.message
+        );
+
+        return responder({
+            mensaje: "No fue posible consultar la votación."
+        }, 500);
+    }
+}

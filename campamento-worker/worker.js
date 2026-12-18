@@ -22,7 +22,8 @@ import {
     manejarPremiosEstado,
     manejarPremiosVotar,
     manejarPremiosResultadosAdmin,
-    manejarPremiosConfiguracionAdmin
+    manejarPremiosConfiguracionAdmin,
+    manejarPremiosEstadoPublico
 } from "./premios-api.js";
 import { manejarPagosAdmin } from "./admin-api.js";
 import { manejarValidacionPagoAdmin } from "./admin-validacion-api.js";
@@ -1749,6 +1750,19 @@ if (url.pathname === "/api/premios/estado") {
         env,
         {
             usuarioDeSesion,
+            ORIGENES_PERMITIDOS
+        }
+    );
+}
+// ==========================================
+// PREMIOS GLOBOS DE ORO - ESTADO PÚBLICO
+// ==========================================
+
+if (url.pathname === "/api/premios/estado-publico") {
+    return manejarPremiosEstadoPublico(
+        request,
+        env,
+        {
             ORIGENES_PERMITIDOS
         }
     );

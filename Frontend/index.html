@@ -97,11 +97,121 @@
 
 <section id="inicio" class="portada">
 
-    <!-- Imagen oficial del campamento -->
+    <!-- CARRUSEL DE PORTADA -->
+
+<div id="carrusel-portada"
+     class="carrusel-portada"
+     aria-label="Campamento y novedades">
+
+    <!-- DIAPOSITIVA 1: CAMPAMENTO -->
+
     <img
+        id="portada-campamento"
         src="Logos/tripleta oficial.png"
         alt="Campamento ICEC Juvenil 2027"
         class="imagen-portada">
+
+
+    <!-- DIAPOSITIVA 2: GLOBOS DE ORO -->
+
+    <div id="portada-premios"
+         class="portada-premios"
+         hidden>
+
+        <img
+            src="Logos/trofeo 2.png"
+            class="portada-premios-imagen"
+            alt="">
+
+        <div class="portada-premios-contenido">
+
+            <p>Campamento ICEC Juvenil 2027</p>
+
+            <h2>Premios Globos de Oro</h2>
+
+            <p>¡Es momento de votar por tus favoritos!</p>
+
+            <button
+                type="button"
+                id="abrir-modal-premios"
+                class="portada-premios-boton">
+
+                Participar en la votación
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- CONTROLES DEL CARRUSEL -->
+
+    <div id="controles-carrusel-portada"
+         class="controles-carrusel-portada"
+         hidden>
+
+        <button
+            type="button"
+            id="portada-anterior"
+            aria-label="Diapositiva anterior">
+            ❮
+        </button>
+
+        <button
+            type="button"
+            id="portada-pausar"
+            aria-label="Pausar carrusel">
+            ❚❚
+        </button>
+
+        <button
+            type="button"
+            id="portada-siguiente"
+            aria-label="Diapositiva siguiente">
+            ❯
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- MODAL DE INVITACIÓN A VOTAR -->
+
+<dialog id="modal-premios"
+        class="modal-premios"
+        aria-labelledby="titulo-modal-premios">
+
+    <button
+        type="button"
+        id="cerrar-modal-premios"
+        class="cerrar-modal-premios"
+        aria-label="Cerrar ventana">
+        ×
+    </button>
+
+    <img src="Logos/trofeo 2.png"
+         alt=""
+         class="modal-premios-trofeo">
+
+    <h2 id="titulo-modal-premios">
+        Premios Globos de Oro
+    </h2>
+
+    <p>
+        Participa en las diez categorías y vota por quienes
+        hacen especial nuestro campamento.
+    </p>
+
+    <a href="login.html?destino=premios"
+       class="portada-premios-boton">
+
+        Ir a votar
+
+    </a>
+
+</dialog>
 
     <!-- Franja informativa -->
     <div class="portada-informacion">

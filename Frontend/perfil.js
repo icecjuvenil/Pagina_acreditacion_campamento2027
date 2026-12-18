@@ -173,6 +173,8 @@ botonPerfil.textContent =
         enlace.href = destino;
         enlace.textContent = texto;
         menu.appendChild(enlace);
+
+    return enlace;
     }
 
     
@@ -199,7 +201,13 @@ if (usuario.rol === "ADMINISTRADOR") {
         "informacion.html"
     );
 
-     agregarEnlace("Votación Premios Globos de oro", "premios.html");
+     const enlacePremios = agregarEnlace(
+    "🏆 Globos de Oro",
+    "premios.html"
+);
+
+enlacePremios.setAttribute("data-premios-acceso", "");
+enlacePremios.hidden = true;
 
    
 
@@ -295,5 +303,20 @@ if (usuario.rol === "ADMINISTRADOR") {
     });
 
     perfil.append(botonPerfil, menu);
-    menuPrincipal.appendChild(perfil);
+menuPrincipal.appendChild(perfil);
+
+// Actualizar el acceso a Globos de Oro.
+if (window.ICECPremios) {
+
+    window.ICECPremios.actualizarAccesos();
+
+} else {
+
+    const scriptPremios = document.createElement("script");
+
+    scriptPremios.src = "premios-acceso.js";
+
+    document.head.appendChild(scriptPremios);
+}
+
 });

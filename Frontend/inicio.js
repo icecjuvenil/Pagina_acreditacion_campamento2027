@@ -859,3 +859,272 @@ async function actualizarCuposDisponibles() {
         }
     );
 })();
+
+// ==================================================
+// CARRUSEL DE INICIO — PREMIOS GLOBOS DE ORO
+// ==================================================
+
+(function () {
+
+    const API_ESTADO_PUBLICO =
+        "https://api.icec.cl/api/premios/estado-publico";
+
+    const carrusel =
+        document.getElementById("carrusel-portada");
+
+    if (!carrusel) return;
+
+    const portadaCampamento =
+        document.getElementById("portada-campamento");
+
+    const portadaPremios =
+        document.getElementById("portada-premios");
+
+    const controles =
+        document.getElementById("controles-carrusel-portada");
+
+    const anterior =
+        document.getElementById("portada-anterior");
+
+    const siguiente =
+        document.getElementById("portada-siguiente");
+
+    const pausar =
+        document.getElementById("portada-pausar");
+
+    const modal =
+        document.getElementById("modal-premios");
+
+    const botonAbrir =
+        document.getElementById("abrir-modal-premios");
+
+    const botonCerrar =
+        document.getElementById("cerrar-modal-premios");
+
+    let premiosDisponibles = false;
+    let diapositivaActual = 0;
+    let consultandoEstado = false;
+
+    // Respetar preferencias de movimiento reducido.
+    let pausado = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+
+// ==================================================
+// MOSTRAR DIAPOSITIVA
+// ==================================================
+
+    function mostrarDiapositiva(indice) {
+
+        diapositivaActual = premiosDisponibles
+            ? indice
+            : 0;
+
+        const mostrarPremios =
+            diapositivaActual === 1;
+
+        portadaPremios.hidden = !mostrarPremios;
+
+        if (mostrarPremios) {
+
+            portadaCampamento.setAttribute(
+                "aria-hidden",
+                "true"
+            );
+
+        } else {
+
+            portadaCampamento.removeAttribute(
+                "aria-hidden"
+            );
+        }
+    }
+
+
+// ==================================================
+// ACTUALIZAR ESTADO DE VOTACIÓN
+// ==================================================
+
+    async function actualizarEstadoPublico() {
+
+        if (consultandoEstado) return;
+
+        consultandoEstado = true;
+
+        let disponible = false;
+
+        try {
+
+            const respuesta = await fetch(
+                API_ESTADO_PUBLICO,
+                {
+                    method: "GET",
+                    credentials: "omit",
+                    cache: "no-store"
+                }
+            );
+
+            if (respuesta.ok) {
+
+                const datos = await respuesta.json();
+
+                disponible =
+                    datos.estado === "OK" &&
+                    datos.abierta === true;
+            }
+
+        } catch (error) {
+
+            console.error(
+                "No se pudo consultar la votación:",
+                error
+            );
+
+        } finally {
+
+            consultandoEstado = false;
+        }
+
+        premiosDisponibles = disponible;
+
+        controles.hidden = !premiosDisponibles;
+
+        carrusel.classList.toggle(
+            "premios-disponibles",
+            premiosDisponibles
+        );
+
+        if (!premiosDisponibles) {
+
+            mostrarDiapositiva(0);
+
+            if (modal.open) {
+                modal.close();
+            }
+        }
+    }
+
+
+// ==================================================
+// CONTROLES DEL CARRUSEL
+// ==================================================
+
+    function cambiarDiapositiva() {
+
+        if (!premiosDisponibles) return;
+
+        mostrarDiapositiva(
+            diapositivaActual === 0 ? 1 : 0
+        );
+    }
+
+    function actualizarBotonPausa() {
+
+        pausar.textContent = pausado
+            ? "▶"
+            : "❚❚";
+
+        pausar.setAttribute(
+            "aria-label",
+            pausado
+                ? "Reproducir carrusel"
+                : "Pausar carrusel"
+        );
+    }
+
+    anterior.addEventListener(
+        "click",
+        cambiarDiapositiva
+    );
+
+    siguiente.addEventListener(
+        "click",
+        cambiarDiapositiva
+    );
+
+    pausar.addEventListener("click", () => {
+
+        pausado = !pausado;
+
+        actualizarBotonPausa();
+    });
+
+
+// ==================================================
+// MODAL DE INVITACIÓN A VOTAR
+// ==================================================
+
+    botonAbrir.addEventListener("click", () => {
+
+        if (premiosDisponibles && !modal.open) {
+            modal.showModal();
+        }
+    });
+
+    botonCerrar.addEventListener("click", () => {
+
+        if (modal.open) {
+            modal.close();
+        }
+    });
+
+
+// ==================================================
+// CAMBIO AUTOMÁTICO DE DIAPOSITIVAS
+// ==================================================
+
+    setInterval(() => {
+
+        if (
+            !premiosDisponibles ||
+            pausado ||
+            document.hidden ||
+            modal.open ||
+            carrusel.matches(":hover") ||
+            carrusel.contains(document.activeElement)
+        ) {
+            return;
+        }
+
+        cambiarDiapositiva();
+
+    }, 7000);
+
+
+// ==================================================
+// COMPROBAR APERTURA Y CIERRE AUTOMÁTICAMENTE
+// ==================================================
+
+    setInterval(() => {
+
+        if (!document.hidden) {
+            actualizarEstadoPublico();
+        }
+
+    }, 60000);
+
+    document.addEventListener("visibilitychange", () => {
+
+        if (!document.hidden) {
+            actualizarEstadoPublico();
+        }
+    });
+
+    window.addEventListener("pageshow", evento => {
+
+        if (evento.persisted) {
+            actualizarEstadoPublico();
+        }
+    });
+
+
+// ==================================================
+// INICIALIZACIÓN
+// ==================================================
+
+    mostrarDiapositiva(0);
+    actualizarBotonPausa();
+    actualizarEstadoPublico();
+
+})();

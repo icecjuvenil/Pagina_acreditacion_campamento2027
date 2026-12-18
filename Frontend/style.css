@@ -9347,3 +9347,265 @@ body.pagina-premios {
         font-size: 0.78rem;
     }
 }
+/* ==================================================
+   GLOBOS DE ORO — CONTROL DE VISIBILIDAD
+   ================================================== */
+
+#acceso-premios[hidden],
+[data-premios-acceso][hidden] {
+    display: none !important;
+}
+
+/* ==================================================
+   INICIO — CARRUSEL DE PORTADA
+   ================================================== */
+
+.carrusel-portada {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    overflow: hidden;
+}
+
+#portada-campamento {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+#portada-premios[hidden],
+#controles-carrusel-portada[hidden] {
+    display: none !important;
+}
+
+
+/* Diapositiva de Globos de Oro */
+
+.portada-premios {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: hidden;
+    background: #102719;
+}
+
+.portada-premios-imagen {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.portada-premios::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(9, 24, 14, 0.92),
+        rgba(9, 24, 14, 0.65) 35%,
+        rgba(9, 24, 14, 0.05) 80%
+    );
+}
+
+.portada-premios-contenido {
+    position: relative;
+    z-index: 1;
+    width: min(620px, 85%);
+    margin-left: clamp(25px, 8vw, 150px);
+    padding: 20px 0 65px;
+    color: #ffffff;
+}
+
+.portada-premios-contenido p:first-child {
+    color: #e5c879;
+    font-size: clamp(13px, 1.5vw, 20px);
+    font-weight: 700;
+}
+
+.portada-premios-contenido h2 {
+    margin: 15px 0;
+    color: #e5c879;
+    font-size: clamp(36px, 5vw, 90px);
+    line-height: 1.05;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
+}
+
+.portada-premios-contenido p {
+    font-size: clamp(15px, 1.8vw, 25px);
+}
+
+
+/* Botón de votación */
+
+.portada-premios-boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 24px;
+    padding: 14px 26px;
+    border: 1px solid #d6b45c;
+    border-radius: 8px;
+    background: #e5c879;
+    color: #163a16;
+    font: inherit;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.portada-premios-boton:hover {
+    background: #f4dfa3;
+}
+
+
+/* Controles de navegación */
+
+.controles-carrusel-portada {
+    position: absolute;
+    z-index: 3;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.controles-carrusel-portada button {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    background: rgba(14, 34, 20, 0.75);
+    color: #ffffff;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.controles-carrusel-portada button:hover {
+    background: #d6b45c;
+    color: #163a16;
+}
+
+.controles-carrusel-portada button:focus-visible,
+.portada-premios-boton:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 4px;
+}
+
+
+/* ==================================================
+   MODAL — PREMIOS GLOBOS DE ORO
+   ================================================== */
+
+.modal-premios {
+    position: fixed;
+    width: min(520px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 32px;
+    overflow-y: auto;
+    border: 2px solid #d6b45c;
+    border-radius: 20px;
+    background: #102719;
+    color: #ffffff;
+    text-align: center;
+    box-shadow: 0 12px 50px rgba(0, 0, 0, 0.5);
+}
+
+.modal-premios:not([open]) {
+    display: none;
+}
+
+.modal-premios::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+}
+
+.cerrar-modal-premios {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.5);
+    color: #ffffff;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.modal-premios-trofeo {
+    display: block;
+    width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.modal-premios h2 {
+    margin: 18px 0;
+    color: #e5c879;
+    font-size: 2rem;
+}
+
+.modal-premios p {
+    line-height: 1.6;
+}
+
+
+/* Adaptación a dispositivos móviles */
+
+@media (max-width: 700px) {
+
+    .carrusel-portada.premios-disponibles
+    #portada-campamento {
+        min-height: 340px;
+        object-fit: contain;
+        background: #163a16;
+    }
+
+    .portada-premios::after {
+        background: rgba(9, 24, 14, 0.62);
+    }
+
+    .portada-premios {
+        justify-content: center;
+    }
+
+    .portada-premios-contenido {
+        width: 90%;
+        margin: 0;
+        text-align: center;
+    }
+
+    .portada-premios-contenido h2 {
+        font-size: clamp(32px, 9vw, 50px);
+    }
+
+    .controles-carrusel-portada button {
+        width: 36px;
+        height: 36px;
+    }
+
+    .modal-premios {
+        padding: 24px 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .portada-premios-boton {
+        transition: none;
+    }
+}

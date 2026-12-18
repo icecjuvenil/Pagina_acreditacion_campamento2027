@@ -313,15 +313,23 @@ mostrarMensaje(
 
 
 if (
-  usuario.rol === "PARTICIPANTE" ||
-  usuario.rol === "ADMINISTRADOR"
+    usuario.rol === "PARTICIPANTE" ||
+    usuario.rol === "ADMINISTRADOR"
 ) {
-  window.location.replace(
-    usuario.rol === "PARTICIPANTE"
-        ? "informacion.html"
-        : "perfil.html"
-);
-  return;
+
+    const vieneDePremios =
+        new URLSearchParams(window.location.search)
+            .get("destino") === "premios";
+
+    window.location.replace(
+        vieneDePremios
+            ? "premios-votar.html"
+            : usuario.rol === "PARTICIPANTE"
+                ? "informacion.html"
+                : "perfil.html"
+    );
+
+    return;
 }
   } catch (error) {
     console.error(
@@ -434,17 +442,25 @@ document.addEventListener(
         await consultarSesionActiva();
 
     if (usuario) {
-    if (usuario.rol === "PARTICIPANTE" || usuario.rol === "ADMINISTRADOR") {
-        const vieneDePremios =
-            new URLSearchParams(window.location.search).get("destino") === "premios";
+    if (
+    usuario.rol === "PARTICIPANTE" ||
+    usuario.rol === "ADMINISTRADOR"
+) {
 
-        window.location.replace(
-            usuario.rol === "PARTICIPANTE" && vieneDePremios
-                ? "premios-votar.html"
+    const vieneDePremios =
+        new URLSearchParams(window.location.search)
+            .get("destino") === "premios";
+
+    window.location.replace(
+        vieneDePremios
+            ? "premios-votar.html"
+            : usuario.rol === "PARTICIPANTE"
+                ? "informacion.html"
                 : "perfil.html"
-        );
-        return;
-    }
+    );
+
+    return;
+}
 
     mostrarUsuario(usuario);
 } else {
