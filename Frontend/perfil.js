@@ -175,7 +175,13 @@ botonPerfil.textContent =
         menu.appendChild(enlace);
     }
 
+    
+
     // Acceso a la página Mi perfil.
+    
+    agregarEnlace("Inicio", "index.html");
+   
+
 agregarEnlace(
     "Mi perfil",
     "perfil.html"
@@ -192,6 +198,10 @@ if (usuario.rol === "ADMINISTRADOR") {
         "Informaciones",
         "informacion.html"
     );
+
+     agregarEnlace("Votación Premios Globos de oro", "premios.html");
+
+   
 
     agregarEnlace(
         "Habitaciones",
