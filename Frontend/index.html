@@ -98,10 +98,44 @@
 <section id="inicio" class="portada">
 
     <!-- Imagen oficial del campamento -->
+    <div class="carrusel-portada-pista" id="carrusel-portada-pista">
     <img
         src="Logos/tripleta oficial.png"
         alt="Campamento ICEC Juvenil 2027"
-        class="imagen-portada">
+        class="imagen-portada"
+        id="portada-campamento">
+
+       <a id="portada-premios" href="login.html?destino=premios" hidden>
+            <img src="Logos/trofeo 2.png" alt="" class="imagen-portada">
+
+            <div class="portada-premios-texto">
+                <p>Campamento Juvenil ICEC 2027</p>
+                <h2>Premios Globos de Oro</h2>
+                <span class="portada-premios-accion">Ingresa para votar</span>
+            </div>
+        </a>
+    
+    </div>
+
+    <div class="carrusel-portada-navegacion" id="navegacion-portada" hidden>
+        
+        <button 
+            type="button" id="portada-anterior" aria-label="Imagen anterior">‹
+        </button>
+
+        <button 
+            type="button" id="portada-siguiente" aria-label="Imagen siguiente">›
+        </button>
+
+    <div class="carrusel-portada-puntos" aria-label="Elegir imagen">
+        <button 
+            type="button" aria-label="Mostrar Campamento" aria-pressed="true">●
+        </button>
+        <button 
+            type="button" aria-label="Mostrar Premios Globos de Oro" aria-pressed="false">●
+        </button>
+    </div>
+</div>
 
     <!-- Franja informativa -->
     <div class="portada-informacion">
