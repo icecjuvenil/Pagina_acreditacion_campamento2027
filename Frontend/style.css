@@ -8553,228 +8553,7 @@ body.pagina-premios {
     }
 }
 
-/* Controles del carrusel principal de Inicio. */
-.carrusel-portada {
-    position: relative;
-}
 
-.carrusel-portada > #portada-premios:not([hidden]) {
-    display: block;
-}
-
-.controles-portada:not([hidden]) {
-    position: absolute;
-    z-index: 2;
-    inset-inline-start: 50%;
-    inset-block-end: 12px;
-    transform: translateX(-50%);
-    display: flex;
-    justify-content: center;
-    gap: 6px;
-    width: max-content;
-    max-width: calc(100% - 24px);
-    padding: 5px;
-    border-radius: 12px;
-    background: rgb(14 33 19 / 92%);
-}
-
-.controles-portada button {
-    padding: 8px 12px;
-    border: 0;
-    border-radius: 8px;
-    background: transparent;
-    color: white;
-    font: inherit;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.controles-portada button[aria-pressed="true"] {
-    background: var(--dorado-claro);
-    color: var(--color-oscuro);
-}
-
-/* Texto y llamada a votar sobre la imagen del carrusel. */
-#portada-premios {
-    position: relative;
-    color: var(--blanco, #fff);
-    text-decoration: none;
-}
-
-#portada-premios:focus-visible {
-    outline: 3px solid var(--dorado-claro);
-    outline-offset: -4px;
-}
-
-.portada-premios-texto {
-    position: absolute;
-    inset-inline-start: 5%;
-    inset-block-start: 48%;
-    transform: translateY(-50%);
-    max-inline-size: 52%;
-    text-align: left;
-}
-
-.portada-premios-texto p {
-    margin: 0 0 0.5rem;
-    color: var(--dorado-claro);
-    font-weight: 700;
-}
-
-.portada-premios-texto h2 {
-    margin: 0 0 0.75rem;
-    color: inherit;
-    font-size: clamp(1.5rem, 4.5vw, 4.5rem);
-    line-height: 1.05;
-}
-
-.portada-premios-accion {
-    display: inline-block;
-    padding: 0.6rem 1rem;
-    border-radius: 8px;
-    background-color: var(--dorado-claro);
-    color: var(--color-oscuro);
-    font-weight: 700;
-}
-
-@media (max-width: 600px) {
-    .portada-premios-texto {
-        inset-block-start: 42%;
-        max-inline-size: 70%;
-    }
-
-    .portada-premios-texto p,
-    .portada-premios-accion {
-        font-size: 0.8rem;
-    }
-}
-
-/* Ajustar solo la foto de Premios dentro del carrusel de Inicio. */
-#portada-premios > .imagen-portada {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 12 / 5;
-    object-fit: cover;
-    object-position: 65% center;
-}
-/* Colocar los controles sobre la imagen del carrusel de Inicio. */
-:is(#inicio, .carrusel-portada):has(> .carrusel-portada-pista):has(> #navegacion-portada) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-}
-
-.carrusel-portada-pista,
-#navegacion-portada {
-    grid-area: 1 / 1;
-    min-width: 0;
-}
-
-#navegacion-portada {
-    position: relative;
-    z-index: 2;
-    pointer-events: none;
-}
-
-#navegacion-portada button {
-    cursor: pointer;
-    pointer-events: auto;
-}
-
-#navegacion-portada button:focus-visible {
-    outline: 3px solid var(--dorado-claro, #e4c16d);
-    outline-offset: 3px;
-}
-
-/* Flechas a media altura de la foto. */
-/* Flechas del carrusel en verde y dorado. */
-#navegacion-portada > :is(#portada-anterior, #portada-siguiente) {
-    position: absolute;
-    inset-block-start: 50%;
-    transform: translateY(-50%);
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    padding: 0;
-    border: 1px solid var(--dorado-claro, #e4c16d);
-    border-radius: 50%;
-    background: rgb(14 33 19 / 92%);
-    color: var(--dorado-claro, #e4c16d);
-    font-size: 0;
-}
-
-#navegacion-portada > :is(#portada-anterior, #portada-siguiente)::before {
-    content: "";
-    width: 0.55rem;
-    height: 0.55rem;
-    border-top: 2px solid currentColor;
-    border-right: 2px solid currentColor;
-    transform: translateX(-2px) rotate(45deg);
-}
-
-#navegacion-portada > #portada-anterior::before {
-    transform: translateX(2px) rotate(-135deg);
-}
-
-#navegacion-portada > :is(#portada-anterior, #portada-siguiente):hover {
-    background: var(--dorado-claro, #e4c16d);
-    color: var(--verde-profundo, #173819);
-}
-
-#portada-anterior {
-    inset-inline-start: clamp(8px, 2vw, 24px);
-}
-
-#portada-siguiente {
-    inset-inline-end: clamp(8px, 2vw, 24px);
-}
-
-/* Dos puntos con un área de pulsación cómoda. */
-.carrusel-portada-puntos {
-    position: absolute;
-    inset-inline-start: 50%;
-    inset-block-end: 12px;
-    transform: translateX(-50%);
-    display: flex;
-    padding: 2px 6px;
-    border-radius: 999px;
-    background: rgb(14 33 19 / 88%);
-}
-
-.carrusel-portada-puntos > button {
-    width: 2rem;
-    height: 2rem;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: radial-gradient(circle at center, #d6ccb6 5px, transparent 6px);
-    font-size: 0;
-}
-
-.carrusel-portada-puntos > button[aria-pressed="true"] {
-    background: radial-gradient(
-        circle at center,
-        var(--dorado-claro, #e4c16d) 5px,
-        transparent 6px
-    );
-}
-
-#navegacion-portada > :is(#portada-anterior, #portada-siguiente)::before {
-    content: "";
-    position: absolute;
-    inset-block-start: 50%;
-    inset-inline-start: 50%;
-    width: 0.55rem;
-    height: 0.55rem;
-    border-top: 2px solid currentColor;
-    border-right: 2px solid currentColor;
-    transform: translate(-65%, -50%) rotate(45deg);
-}
-
-#navegacion-portada > #portada-anterior::before {
-    transform: translate(-35%, -50%) rotate(-135deg);
-}
 
 
 /* ==================================================
@@ -9584,35 +9363,56 @@ body.pagina-premios {
    INICIO — CARRUSEL DE PORTADA
    ================================================== */
 
-.carrusel-portada {
+#carrusel-portada {
     position: relative;
     isolation: isolate;
     width: 100%;
     overflow: hidden;
 }
 
+#carrusel-portada-pista {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    transform: translateX(0);
+}
+
+#carrusel-portada.premios-disponibles
+#carrusel-portada-pista {
+    transition: transform 0.5s ease;
+}
+
 #portada-campamento {
     display: block;
+    flex: 0 0 100%;
+    align-self: center;
     width: 100%;
+    min-width: 0;
     height: auto;
+    margin: 0;
 }
 
 #portada-premios[hidden],
-#controles-carrusel-portada[hidden] {
+#navegacion-portada[hidden] {
     display: none !important;
 }
 
 
-/* Diapositiva de Globos de Oro */
+/* ==================================================
+   DIAPOSITIVA — PREMIOS GLOBOS DE ORO
+   ================================================== */
 
-.portada-premios {
-    position: absolute;
-    inset: 0;
+#portada-premios {
+    position: relative;
     display: flex;
+    flex: 0 0 100%;
     align-items: center;
     justify-content: flex-start;
+    width: 100%;
+    min-width: 0;
     overflow: hidden;
     background: #102719;
+    color: #ffffff;
 }
 
 .portada-premios-imagen {
@@ -9628,6 +9428,7 @@ body.pagina-premios {
     content: "";
     position: absolute;
     inset: 0;
+    pointer-events: none;
     background: linear-gradient(
         90deg,
         rgba(9, 24, 14, 0.92),
@@ -9639,8 +9440,8 @@ body.pagina-premios {
 .portada-premios-contenido {
     position: relative;
     z-index: 1;
-    width: min(620px, 85%);
-    margin-left: clamp(25px, 8vw, 150px);
+    width: min(620px, 80%);
+    margin-left: clamp(60px, 8vw, 150px);
     padding: 20px 0 65px;
     color: #ffffff;
 }
@@ -9652,9 +9453,9 @@ body.pagina-premios {
 }
 
 .portada-premios-contenido h2 {
-    margin: 15px 0;
+    margin: 12px 0;
     color: #e5c879;
-    font-size: clamp(36px, 5vw, 90px);
+    font-size: clamp(32px, 5vw, 90px);
     line-height: 1.05;
     text-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
 }
@@ -9664,14 +9465,14 @@ body.pagina-premios {
 }
 
 
-/* Botón de votación */
+/* Botón de acceso a la votación */
 
 .portada-premios-boton {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    margin-top: 24px;
-    padding: 14px 26px;
+    margin-top: 20px;
+    padding: 12px 24px;
     border: 1px solid #d6b45c;
     border-radius: 8px;
     background: #e5c879;
@@ -9688,42 +9489,141 @@ body.pagina-premios {
 }
 
 
-/* Controles de navegación */
+/* ==================================================
+   NAVEGACIÓN DEL CARRUSEL
+   ================================================== */
 
-.controles-carrusel-portada {
+#navegacion-portada {
     position: absolute;
+    inset: 0;
     z-index: 3;
-    bottom: 18px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    align-items: center;
-    gap: 12px;
+    pointer-events: none;
 }
 
-.controles-carrusel-portada button {
+#navegacion-portada button {
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+
+/* Flechas laterales */
+
+#navegacion-portada > :is(
+    #portada-anterior,
+    #portada-siguiente
+) {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
     display: grid;
     place-items: center;
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     padding: 0;
-    border: 1px solid rgba(255, 255, 255, 0.6);
+    border: 1px solid #e5c879;
     border-radius: 50%;
-    background: rgba(14, 34, 20, 0.75);
-    color: #ffffff;
-    font-size: 16px;
-    cursor: pointer;
+    background: rgba(14, 33, 19, 0.92);
+    color: #e5c879;
+    font-size: 0;
 }
 
-.controles-carrusel-portada button:hover {
-    background: #d6b45c;
+#navegacion-portada > :is(
+    #portada-anterior,
+    #portada-siguiente
+)::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: translateX(-2px) rotate(45deg);
+}
+
+#navegacion-portada > #portada-anterior::before {
+    transform: translateX(2px) rotate(-135deg);
+}
+
+#portada-anterior {
+    left: clamp(8px, 2vw, 24px);
+}
+
+#portada-siguiente {
+    right: clamp(8px, 2vw, 24px);
+}
+
+#navegacion-portada > :is(
+    #portada-anterior,
+    #portada-siguiente
+):hover {
+    background: #e5c879;
     color: #163a16;
 }
 
-.controles-carrusel-portada button:focus-visible,
-.portada-premios-boton:focus-visible {
-    outline: 3px solid #ffffff;
-    outline-offset: 4px;
+
+/* Indicadores inferiores */
+
+.carrusel-portada-puntos {
+    position: absolute;
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(14, 33, 19, 0.88);
+}
+
+.carrusel-portada-puntos > button[data-portada-indice] {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at center,
+        #d6ccb6 5px,
+        transparent 6px
+    );
+    font-size: 0;
+}
+
+.carrusel-portada-puntos >
+button[data-portada-indice][aria-pressed="true"] {
+    background: radial-gradient(
+        circle at center,
+        #e5c879 6px,
+        transparent 7px
+    );
+}
+
+
+/* Pausar o reanudar */
+
+#portada-pausar {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #e5c879;
+    font-size: 15px;
+}
+
+#portada-pausar:hover {
+    background: #e5c879;
+    color: #163a16;
+}
+
+#navegacion-portada button:focus-visible,
+.portada-premios-boton:focus-visible,
+.cerrar-modal-premios:focus-visible {
+    outline: 3px solid #e5c879;
+    outline-offset: 3px;
 }
 
 
@@ -9733,6 +9633,7 @@ body.pagina-premios {
 
 .modal-premios {
     position: fixed;
+    inset: 0;
     width: min(520px, calc(100% - 32px));
     max-height: calc(100dvh - 32px);
     margin: auto;
@@ -9761,7 +9662,7 @@ body.pagina-premios {
     right: 12px;
     width: 38px;
     height: 38px;
-    border: none;
+    border: 0;
     border-radius: 50%;
     background: rgba(0, 0, 0, 0.5);
     color: #ffffff;
@@ -9788,38 +9689,51 @@ body.pagina-premios {
 }
 
 
-/* Adaptación a dispositivos móviles */
+/* ==================================================
+   ADAPTACIÓN A DISPOSITIVOS MÓVILES
+   ================================================== */
+
+@media (max-width: 900px) {
+
+    #carrusel-portada.premios-disponibles
+    #carrusel-portada-pista {
+        min-height: 340px;
+        background: #163a16;
+    }
+}
 
 @media (max-width: 700px) {
 
-    .carrusel-portada.premios-disponibles
-    #portada-campamento {
-        min-height: 340px;
-        object-fit: contain;
-        background: #163a16;
-    }
-
-    .portada-premios::after {
-        background: rgba(9, 24, 14, 0.62);
-    }
-
-    .portada-premios {
+    #portada-premios {
         justify-content: center;
     }
 
+    .portada-premios::after {
+        background: rgba(9, 24, 14, 0.70);
+    }
+
     .portada-premios-contenido {
-        width: 90%;
+        width: 80%;
         margin: 0;
+        padding: 24px 0 65px;
         text-align: center;
     }
 
     .portada-premios-contenido h2 {
-        font-size: clamp(32px, 9vw, 50px);
+        font-size: clamp(30px, 8vw, 50px);
     }
 
-    .controles-carrusel-portada button {
-        width: 36px;
-        height: 36px;
+    .portada-premios-boton {
+        padding: 10px 16px;
+        font-size: 0.9rem;
+    }
+
+    #navegacion-portada > :is(
+        #portada-anterior,
+        #portada-siguiente
+    ) {
+        width: 32px;
+        height: 32px;
     }
 
     .modal-premios {
@@ -9827,8 +9741,13 @@ body.pagina-premios {
     }
 }
 
+
+/* Respetar preferencias de accesibilidad */
+
 @media (prefers-reduced-motion: reduce) {
 
+    #carrusel-portada.premios-disponibles
+    #carrusel-portada-pista,
     .portada-premios-boton {
         transition: none;
     }

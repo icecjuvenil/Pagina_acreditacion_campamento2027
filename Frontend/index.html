@@ -99,120 +99,134 @@
 
     <!-- CARRUSEL DE PORTADA -->
 
-<div id="carrusel-portada"
-     class="carrusel-portada"
-     aria-label="Campamento y novedades">
+    <div id="carrusel-portada"
+         class="carrusel-portada"
+         aria-label="Campamento y novedades">
 
-    <!-- DIAPOSITIVA 1: CAMPAMENTO -->
+        <div id="carrusel-portada-pista"
+             class="carrusel-portada-pista">
 
-    <div class="carrusel-portada-pista" id="carrusel-portada-pista">
-    <img
-        id="portada-campamento"
-        src="Logos/tripleta oficial.png"
-        alt="Campamento ICEC Juvenil 2027"
-        class="imagen-portada">
+            <!-- DIAPOSITIVA 1: CAMPAMENTO -->
+            <img
+                id="portada-campamento"
+                src="Logos/tripleta oficial.png"
+                alt="Campamento ICEC Juvenil 2027"
+                class="imagen-portada">
 
+            <!-- DIAPOSITIVA 2: GLOBOS DE ORO -->
+            <div id="portada-premios"
+                 class="portada-premios"
+                 hidden
+                 inert>
 
-    <!-- DIAPOSITIVA 2: GLOBOS DE ORO -->
+                <img
+                    src="Logos/trofeo 2.png"
+                    class="portada-premios-imagen"
+                    alt="">
 
-    <div id="portada-premios"
-         class="portada-premios"
-         hidden>
+                <div class="portada-premios-contenido">
+                    <p>Campamento ICEC Juvenil 2027</p>
+                    <h2>Premios Globos de Oro</h2>
+                    <p>¡Es momento de votar por tus favoritos!</p>
 
-        <img
-            src="Logos/trofeo 2.png"
-            class="portada-premios-imagen"
-            alt="">
+                    <button
+                        type="button"
+                        id="abrir-modal-premios"
+                        class="portada-premios-boton">
+                        Participar en la votación
+                    </button>
+                </div>
 
-        <div class="portada-premios-contenido">
+            </div>
 
-            <p>Campamento ICEC Juvenil 2027</p>
+        </div>
 
-            <h2>Premios Globos de Oro</h2>
-
-            <p>¡Es momento de votar por tus favoritos!</p>
+        <!-- NAVEGACIÓN DEL CARRUSEL -->
+        <div id="navegacion-portada"
+             class="carrusel-portada-navegacion"
+             hidden>
 
             <button
                 type="button"
-                id="abrir-modal-premios"
-                class="portada-premios-boton">
-
-                Participar en la votación
-
+                id="portada-anterior"
+                aria-label="Imagen anterior">
+                ‹
             </button>
+
+            <button
+                type="button"
+                id="portada-siguiente"
+                aria-label="Imagen siguiente">
+                ›
+            </button>
+
+            <!-- INDICADORES Y PAUSA -->
+            <div class="carrusel-portada-puntos"
+                 role="group"
+                 aria-label="Controles de diapositivas">
+
+                <button
+                    type="button"
+                    data-portada-indice="0"
+                    aria-label="Mostrar Campamento"
+                    aria-pressed="true">
+                    ●
+                </button>
+
+                <button
+                    type="button"
+                    data-portada-indice="1"
+                    aria-label="Mostrar Premios Globos de Oro"
+                    aria-pressed="false">
+                    ●
+                </button>
+
+                <button
+                    type="button"
+                    id="portada-pausar"
+                    aria-label="Pausar carrusel">
+                    ❚❚
+                </button>
+
+            </div>
 
         </div>
 
     </div>
 
-
-    <!-- CONTROLES DEL CARRUSEL -->
-
-    <div id="controles-carrusel-portada"
-         class="controles-carrusel-portada"
-         hidden>
+    <!-- MODAL DE INVITACIÓN A VOTAR -->
+    <dialog id="modal-premios"
+            class="modal-premios"
+            aria-labelledby="titulo-modal-premios">
 
         <button
             type="button"
-            id="portada-anterior"
-            aria-label="Diapositiva anterior">
-            ❮
+            id="cerrar-modal-premios"
+            class="cerrar-modal-premios"
+            aria-label="Cerrar ventana">
+            ×
         </button>
 
-        <button
-            type="button"
-            id="portada-pausar"
-            aria-label="Pausar carrusel">
-            ❚❚
-        </button>
+        <img
+            src="Logos/trofeo 2.png"
+            alt=""
+            class="modal-premios-trofeo">
 
-        <button
-            type="button"
-            id="portada-siguiente"
-            aria-label="Diapositiva siguiente">
-            ❯
-        </button>
+        <h2 id="titulo-modal-premios">
+            Premios Globos de Oro
+        </h2>
 
-    </div>
+        <p>
+            Participa en las diez categorías y vota por quienes
+            hacen especial nuestro campamento.
+        </p>
 
-</div>
+        <a href="login.html?destino=premios"
+           class="portada-premios-boton">
+            Ir a votar
+        </a>
 
-
-<!-- MODAL DE INVITACIÓN A VOTAR -->
-
-<dialog id="modal-premios"
-        class="modal-premios"
-        aria-labelledby="titulo-modal-premios">
-
-    <button
-        type="button"
-        id="cerrar-modal-premios"
-        class="cerrar-modal-premios"
-        aria-label="Cerrar ventana">
-        ×
-    </button>
-
-    <img src="Logos/trofeo 2.png"
-         alt=""
-         class="modal-premios-trofeo">
-
-    <h2 id="titulo-modal-premios">
-        Premios Globos de Oro
-    </h2>
-
-    <p>
-        Participa en las diez categorías y vota por quienes
-        hacen especial nuestro campamento.
-    </p>
-
-    <a href="login.html?destino=premios"
-       class="portada-premios-boton">
-
-        Ir a votar
-
-    </a>
-
-</dialog>
+    </dialog>
 
     <!-- Franja informativa -->
     <div class="portada-informacion">
@@ -774,7 +788,6 @@
 
             </p>
 
-        </nav>
 
     </div>
 
