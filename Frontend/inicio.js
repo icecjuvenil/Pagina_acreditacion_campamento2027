@@ -860,6 +860,77 @@ async function actualizarCuposDisponibles() {
     );
 })();
 
+// Carrusel de la portada de Inicio.
+(() => {
+    const pista = document.getElementById("carrusel-portada-pista");
+    const campamento = document.getElementById("portada-campamento");
+    const premios = document.getElementById("portada-premios");
+    const navegacion = document.getElementById("navegacion-portada");
+    const anterior = document.getElementById("portada-anterior");
+    const siguiente = document.getElementById("portada-siguiente");
+
+    if (!pista || !campamento || !premios || !navegacion || !anterior || !siguiente) {
+        return;
+    }
+
+    const diapositivas = [campamento, premios];
+    const puntos = navegacion.querySelectorAll(".carrusel-portada-puntos button");
+    const movimientoReducido = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let actual = 0;
+
+    pista.parentElement.style.overflow = "hidden";
+    pista.style.display = "flex";
+    pista.style.transition = movimientoReducido.matches
+        ? "none"
+        : "transform 450ms ease";
+
+    for (const diapositiva of diapositivas) {
+        diapositiva.style.flex = "0 0 100%";
+        diapositiva.style.minWidth = "0";
+    }
+
+    premios.hidden = false;
+
+    function mostrarDiapositiva(indice) {
+        actual = (indice + diapositivas.length) % diapositivas.length;
+        pista.style.transform = `translateX(-${actual * 100}%)`;
+
+        diapositivas.forEach((diapositiva, posicion) => {
+            diapositiva.inert = posicion !== actual;
+        });
+
+        puntos.forEach((punto, posicion) => {
+            punto.setAttribute("aria-pressed", String(posicion === actual));
+        });
+    }
+
+    anterior.addEventListener("click", () => mostrarDiapositiva(actual - 1));
+    siguiente.addEventListener("click", () => mostrarDiapositiva(actual + 1));
+    puntos.forEach((punto, indice) => {
+        punto.addEventListener("click", () => mostrarDiapositiva(indice));
+    });
+
+    mostrarDiapositiva(0);
+    navegacion.hidden = false;
+
+        if (!movimientoReducido.matches) {
+            let avanceAutomatico;
+
+        function reiniciarAvanceAutomatico() {
+            window.clearInterval(avanceAutomatico);
+
+            avanceAutomatico = window.setInterval(() => {
+                if (!document.hidden && !premios.matches(":focus-within")) {
+                    mostrarDiapositiva(actual + 1);
+                }
+            }, 4000);
+        }
+
+        navegacion.addEventListener("click", reiniciarAvanceAutomatico);
+        reiniciarAvanceAutomatico();
+    }
+})();
+
 // ==================================================
 // CARRUSEL DE INICIO — PREMIOS GLOBOS DE ORO
 // ==================================================

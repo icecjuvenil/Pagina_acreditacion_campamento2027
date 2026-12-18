@@ -8553,6 +8553,230 @@ body.pagina-premios {
     }
 }
 
+/* Controles del carrusel principal de Inicio. */
+.carrusel-portada {
+    position: relative;
+}
+
+.carrusel-portada > #portada-premios:not([hidden]) {
+    display: block;
+}
+
+.controles-portada:not([hidden]) {
+    position: absolute;
+    z-index: 2;
+    inset-inline-start: 50%;
+    inset-block-end: 12px;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    width: max-content;
+    max-width: calc(100% - 24px);
+    padding: 5px;
+    border-radius: 12px;
+    background: rgb(14 33 19 / 92%);
+}
+
+.controles-portada button {
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: white;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.controles-portada button[aria-pressed="true"] {
+    background: var(--dorado-claro);
+    color: var(--color-oscuro);
+}
+
+/* Texto y llamada a votar sobre la imagen del carrusel. */
+#portada-premios {
+    position: relative;
+    color: var(--blanco, #fff);
+    text-decoration: none;
+}
+
+#portada-premios:focus-visible {
+    outline: 3px solid var(--dorado-claro);
+    outline-offset: -4px;
+}
+
+.portada-premios-texto {
+    position: absolute;
+    inset-inline-start: 5%;
+    inset-block-start: 48%;
+    transform: translateY(-50%);
+    max-inline-size: 52%;
+    text-align: left;
+}
+
+.portada-premios-texto p {
+    margin: 0 0 0.5rem;
+    color: var(--dorado-claro);
+    font-weight: 700;
+}
+
+.portada-premios-texto h2 {
+    margin: 0 0 0.75rem;
+    color: inherit;
+    font-size: clamp(1.5rem, 4.5vw, 4.5rem);
+    line-height: 1.05;
+}
+
+.portada-premios-accion {
+    display: inline-block;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    background-color: var(--dorado-claro);
+    color: var(--color-oscuro);
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .portada-premios-texto {
+        inset-block-start: 42%;
+        max-inline-size: 70%;
+    }
+
+    .portada-premios-texto p,
+    .portada-premios-accion {
+        font-size: 0.8rem;
+    }
+}
+
+/* Ajustar solo la foto de Premios dentro del carrusel de Inicio. */
+#portada-premios > .imagen-portada {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 12 / 5;
+    object-fit: cover;
+    object-position: 65% center;
+}
+/* Colocar los controles sobre la imagen del carrusel de Inicio. */
+:is(#inicio, .carrusel-portada):has(> .carrusel-portada-pista):has(> #navegacion-portada) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.carrusel-portada-pista,
+#navegacion-portada {
+    grid-area: 1 / 1;
+    min-width: 0;
+}
+
+#navegacion-portada {
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+}
+
+#navegacion-portada button {
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+#navegacion-portada button:focus-visible {
+    outline: 3px solid var(--dorado-claro, #e4c16d);
+    outline-offset: 3px;
+}
+
+/* Flechas a media altura de la foto. */
+/* Flechas del carrusel en verde y dorado. */
+#navegacion-portada > :is(#portada-anterior, #portada-siguiente) {
+    position: absolute;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--dorado-claro, #e4c16d);
+    border-radius: 50%;
+    background: rgb(14 33 19 / 92%);
+    color: var(--dorado-claro, #e4c16d);
+    font-size: 0;
+}
+
+#navegacion-portada > :is(#portada-anterior, #portada-siguiente)::before {
+    content: "";
+    width: 0.55rem;
+    height: 0.55rem;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: translateX(-2px) rotate(45deg);
+}
+
+#navegacion-portada > #portada-anterior::before {
+    transform: translateX(2px) rotate(-135deg);
+}
+
+#navegacion-portada > :is(#portada-anterior, #portada-siguiente):hover {
+    background: var(--dorado-claro, #e4c16d);
+    color: var(--verde-profundo, #173819);
+}
+
+#portada-anterior {
+    inset-inline-start: clamp(8px, 2vw, 24px);
+}
+
+#portada-siguiente {
+    inset-inline-end: clamp(8px, 2vw, 24px);
+}
+
+/* Dos puntos con un área de pulsación cómoda. */
+.carrusel-portada-puntos {
+    position: absolute;
+    inset-inline-start: 50%;
+    inset-block-end: 12px;
+    transform: translateX(-50%);
+    display: flex;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: rgb(14 33 19 / 88%);
+}
+
+.carrusel-portada-puntos > button {
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, #d6ccb6 5px, transparent 6px);
+    font-size: 0;
+}
+
+.carrusel-portada-puntos > button[aria-pressed="true"] {
+    background: radial-gradient(
+        circle at center,
+        var(--dorado-claro, #e4c16d) 5px,
+        transparent 6px
+    );
+}
+
+#navegacion-portada > :is(#portada-anterior, #portada-siguiente)::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: translate(-65%, -50%) rotate(45deg);
+}
+
+#navegacion-portada > #portada-anterior::before {
+    transform: translate(-35%, -50%) rotate(-135deg);
+}
+
+
 /* ==================================================
    EXPORTACIÓN PDF DEL MAPA DE HABITACIONES
    ================================================== */
