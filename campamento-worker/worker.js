@@ -20,7 +20,9 @@ import { manejarResumen } from "./resumen-api.js";
 import {
     manejarPremiosNominados,
     manejarPremiosEstado,
-    manejarPremiosVotar
+    manejarPremiosVotar,
+    manejarPremiosResultadosAdmin,
+    manejarPremiosConfiguracionAdmin
 } from "./premios-api.js";
 import { manejarPagosAdmin } from "./admin-api.js";
 import { manejarValidacionPagoAdmin } from "./admin-validacion-api.js";
@@ -1758,6 +1760,36 @@ if (url.pathname === "/api/premios/estado") {
 
 if (url.pathname === "/api/premios/votar") {
     return manejarPremiosVotar(
+        request,
+        env,
+        {
+            usuarioDeSesion,
+            ORIGENES_PERMITIDOS
+        }
+    );
+}
+
+// ==========================================
+// PREMIOS GLOBOS DE ORO - RESULTADOS ADMIN
+// ==========================================
+
+if (url.pathname === "/api/admin/premios/resultados") {
+    return manejarPremiosResultadosAdmin(
+        request,
+        env,
+        {
+            usuarioDeSesion,
+            ORIGENES_PERMITIDOS
+        }
+    );
+}
+
+// ==========================================
+// PREMIOS GLOBOS DE ORO - CONFIGURACIÓN ADMIN
+// ==========================================
+
+if (url.pathname === "/api/admin/premios/configuracion") {
+    return manejarPremiosConfiguracionAdmin(
         request,
         env,
         {

@@ -125,6 +125,37 @@
         <!-- DATOS PROTEGIDOS -->
         <div id="admin-datos" hidden>
 
+            <!-- ACCESO ADMINISTRATIVO A GLOBOS DE ORO -->
+<section class="admin-panel">
+
+    <div class="admin-panel-cabecera">
+
+        <div>
+
+            <h2>🏆 Premios Globos de Oro</h2>
+
+            <p>
+                Consulta los resultados, estadísticas
+                y participación de los campistas.
+            </p>
+
+        </div>
+
+        <div class="admin-acciones">
+
+            <a href="admin-premios.html"
+               class="admin-boton admin-boton--principal">
+
+                Administrar Globos de Oro
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
             <!-- INDICADORES -->
             <section class="admin-indicadores"
                      aria-label="Resumen de pagos">
@@ -322,6 +353,56 @@
                         Acceso exclusivo para administradores
                     </span>
                 </div>
+
+                <!-- PAGINACIÓN DE INSCRIPCIONES -->
+
+<div id="admin-paginacion"
+     class="admin-paginacion"
+     hidden>
+
+    <div class="admin-paginacion-cantidad">
+
+        <label for="admin-registros-pagina">
+            Registros por página:
+        </label>
+
+        <select id="admin-registros-pagina">
+
+            <option value="10" selected>10</option>
+            <option value="20">20</option>
+            <option value="50">50</option>
+
+        </select>
+
+    </div>
+
+    <span id="admin-paginacion-resumen"
+          aria-live="polite">
+    </span>
+
+    <div class="admin-paginacion-controles">
+
+        <button type="button"
+                id="admin-pagina-anterior"
+                class="admin-boton"
+                disabled>
+            ← Anterior
+        </button>
+
+        <strong id="admin-pagina-actual">
+            Página 1 de 1
+        </strong>
+
+        <button type="button"
+                id="admin-pagina-siguiente"
+                class="admin-boton"
+                disabled>
+            Siguiente →
+        </button>
+
+    </div>
+
+</div>
 
             </section>
 
@@ -602,16 +683,112 @@ async function confirmarCancelacion(pago) {
 }
         // Almacenar las inscripciones para aplicar filtros.
         let pagosCargados = [];
+        // ==================================================
+// PAGINACIÓN DE INSCRIPCIONES
+// ==================================================
+
+let paginaActualAdmin = 1;
+let pagosPaginacion = [];
+
+const selectorRegistrosPagina =
+    document.getElementById("admin-registros-pagina");
+
+const botonPaginaAnterior =
+    document.getElementById("admin-pagina-anterior");
+
+const botonPaginaSiguiente =
+    document.getElementById("admin-pagina-siguiente");
+
+selectorRegistrosPagina.addEventListener("change", () => {
+
+    paginaActualAdmin = 1;
+
+    mostrarPagos(pagosPaginacion, true);
+});
+
+botonPaginaAnterior.addEventListener("click", () => {
+
+    if (paginaActualAdmin > 1) {
+
+        paginaActualAdmin--;
+
+        mostrarPagos(pagosPaginacion, true);
+    }
+});
+
+botonPaginaSiguiente.addEventListener("click", () => {
+
+    const cantidad = Number(selectorRegistrosPagina.value);
+
+    const totalPaginas = Math.ceil(
+        pagosPaginacion.length / cantidad
+    );
+
+    if (paginaActualAdmin < totalPaginas) {
+
+        paginaActualAdmin++;
+
+        mostrarPagos(pagosPaginacion, true);
+    }
+});
         // Mostrar inscripciones
-        function mostrarPagos(pagos) {
+        function mostrarPagos(pagos, mantenerPagina = false) {
 
-            tabla.replaceChildren();
+    // Conservar todos los resultados del filtro aplicado.
+    pagosPaginacion = pagos;
 
-            document.getElementById(
-                "admin-sin-datos"
-            ).hidden = pagos.length !== 0;
+    if (!mantenerPagina) {
+        paginaActualAdmin = 1;
+    }
 
-            for (const pago of pagos) {
+    const cantidad = Number(selectorRegistrosPagina.value);
+
+    const totalRegistros = pagos.length;
+
+    const totalPaginas = Math.max(
+        1,
+        Math.ceil(totalRegistros / cantidad)
+    );
+
+    paginaActualAdmin = Math.min(
+        paginaActualAdmin,
+        totalPaginas
+    );
+
+    const inicio = (paginaActualAdmin - 1) * cantidad;
+
+    const fin = Math.min(
+        inicio + cantidad,
+        totalRegistros
+    );
+
+    // Actualizar controles.
+    document.getElementById("admin-paginacion").hidden =
+        totalRegistros === 0;
+
+    document.getElementById("admin-paginacion-resumen")
+        .textContent = totalRegistros > 0
+            ? `Mostrando ${inicio + 1}-${fin} de ${totalRegistros} inscripciones`
+            : "Sin resultados";
+
+    document.getElementById("admin-pagina-actual")
+        .textContent =
+            `Página ${paginaActualAdmin} de ${totalPaginas}`;
+
+    botonPaginaAnterior.disabled =
+        paginaActualAdmin <= 1;
+
+    botonPaginaSiguiente.disabled =
+        paginaActualAdmin >= totalPaginas;
+
+    // Mostrar únicamente los registros de la página actual.
+    tabla.replaceChildren();
+
+    document.getElementById(
+        "admin-sin-datos"
+    ).hidden = totalRegistros !== 0;
+
+    for (const pago of pagos.slice(inicio, fin)) {
 
                 const fila = document.createElement("tr");
 

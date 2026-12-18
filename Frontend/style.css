@@ -9021,3 +9021,329 @@ body.pagina-premios {
     }
 
 }
+
+/* ==================================================
+   ADMINISTRACIÓN — PREMIOS GLOBOS DE ORO
+   ================================================== */
+
+#premios-admin-datos .admin-panel {
+    margin-bottom: 24px;
+}
+
+/* Indicadores */
+
+#premios-admin-datos .admin-indicadores {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Controles de búsqueda y selección */
+
+#premios-admin-datos select,
+#premios-admin-datos input[type="search"] {
+    min-height: 42px;
+    padding: 10px 14px;
+    border: 1px solid #d2dacb;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #163a16;
+    font: inherit;
+    font-size: 0.88rem;
+}
+
+#premios-admin-datos select:focus,
+#premios-admin-datos input[type="search"]:focus {
+    outline: 2px solid #c4a254;
+    outline-offset: 2px;
+}
+
+#premios-admin-datos .admin-acciones {
+    align-items: center;
+    padding: 0 0 6px;
+}
+
+
+/* Botones de apertura y cierre */
+
+#premios-admin-abrir {
+    background: #237a38;
+    color: #ffffff;
+    border: 1px solid #17642b;
+}
+
+#premios-admin-abrir:not(:disabled):hover {
+    background: #2e9447;
+}
+
+#premios-admin-cerrar {
+    background: #fff3f1;
+    color: #a12626;
+    border: 1px solid #d9a7a0;
+}
+
+#premios-admin-cerrar:not(:disabled):hover {
+    background: #a12626;
+    color: #ffffff;
+}
+
+#premios-admin-abrir,
+#premios-admin-cerrar {
+    margin: 0 0 16px 24px;
+}
+
+
+/* Gráficos de resultados */
+
+#premios-admin-grafico {
+    max-height: 350px;
+    overflow-y: auto;
+    padding: 0 24px 20px;
+}
+
+#premios-admin-grafico:empty {
+    display: none;
+}
+
+.premios-admin-barra {
+    margin-bottom: 18px;
+}
+
+.premios-admin-barra-etiqueta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 7px;
+    font-size: 0.88rem;
+}
+
+.premios-admin-barra progress {
+    display: block;
+    width: 100%;
+    height: 14px;
+    appearance: none;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #e7ebe4;
+}
+
+.premios-admin-barra progress::-webkit-progress-bar {
+    background: #e7ebe4;
+    border-radius: 20px;
+}
+
+.premios-admin-barra progress::-webkit-progress-value {
+    background: #44784b;
+    border-radius: 20px;
+}
+
+.premios-admin-barra progress::-moz-progress-bar {
+    background: #44784b;
+    border-radius: 20px;
+}
+
+/* Destacar el primer resultado */
+
+.premios-admin-barra:first-child progress::-webkit-progress-value {
+    background: #c4a254;
+}
+
+.premios-admin-barra:first-child progress::-moz-progress-bar {
+    background: #c4a254;
+}
+
+/* Primer lugar y empates */
+
+#premios-admin-datos .premios-primer-lugar {
+    background: #fff4d1;
+    font-weight: 700;
+}
+
+#premios-admin-empate:not([hidden]) {
+    padding: 12px 16px;
+    margin: 0 24px 20px;
+    background: #fff3cd;
+    color: #78580a;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+
+/* Tablas compactas con desplazamiento interno */
+
+#premios-admin-datos .admin-tabla-contenedor {
+    max-height: 420px;
+    overflow: auto;
+    border-top: 1px solid #e5e9e1;
+}
+
+#premios-admin-datos .admin-tabla {
+    min-width: 560px;
+}
+
+#premios-admin-datos .admin-tabla th,
+#premios-admin-datos .admin-tabla td {
+    padding: 12px 16px;
+}
+
+#premios-admin-datos .admin-tabla thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #edf2e9;
+}
+
+
+/* Estados de participación */
+
+#premios-admin-datos .premios-voto-completado {
+    color: #237a38;
+    font-weight: 700;
+}
+
+#premios-admin-datos .premios-voto-pendiente {
+    color: #9a7015;
+    font-weight: 700;
+}
+
+
+/* Adaptación a teléfonos y tablets */
+
+@media (max-width: 900px) {
+
+    #premios-admin-datos .admin-indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+
+    #premios-admin-datos .admin-indicadores {
+        gap: 10px;
+    }
+
+    #premios-admin-datos .admin-indicador {
+        padding: 15px 12px;
+    }
+
+    #premios-admin-datos .admin-acciones {
+        width: 100%;
+    }
+
+    #premios-admin-datos select,
+    #premios-admin-datos input[type="search"] {
+        width: 100%;
+    }
+
+    #premios-admin-grafico {
+        padding: 0 16px 16px;
+    }
+
+    .premios-admin-barra-etiqueta {
+        font-size: 0.8rem;
+    }
+}
+
+/* ==================================================
+   PANEL ADMINISTRATIVO — PAGINACIÓN
+   ================================================== */
+
+#admin-paginacion:not([hidden]) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 20px 24px;
+    border-top: 1px solid #e4e8df;
+    background: #f8faf6;
+}
+
+.admin-paginacion-cantidad,
+.admin-paginacion-controles {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.admin-paginacion-cantidad label {
+    color: #163a16;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+#admin-registros-pagina {
+    min-height: 38px;
+    padding: 8px 12px;
+    border: 1px solid #d2dacb;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #163a16;
+    font: inherit;
+}
+
+#admin-paginacion-resumen {
+    color: #62675e;
+    font-size: 0.85rem;
+}
+
+#admin-pagina-actual {
+    color: #163a16;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+#admin-pagina-anterior,
+#admin-pagina-siguiente {
+    background: #ffffff;
+    color: #163a16;
+    border: 1px solid #b1c2aa;
+    transition: background 0.2s ease;
+}
+
+#admin-pagina-anterior:not(:disabled):hover,
+#admin-pagina-siguiente:not(:disabled):hover {
+    background: #163a16;
+    color: #ffffff;
+}
+
+#admin-paginacion[hidden] {
+    display: none;
+}
+
+/* Separación del acceso a Globos de Oro */
+
+#admin-datos > .admin-panel:first-child {
+    margin-bottom: 24px;
+}
+
+
+/* Adaptación a dispositivos móviles */
+
+@media (max-width: 650px) {
+
+    #admin-paginacion:not([hidden]) {
+        flex-direction: column;
+        justify-content: center;
+        padding: 16px;
+        gap: 14px;
+    }
+
+    .admin-paginacion-controles {
+        justify-content: center;
+        width: 100%;
+        gap: 8px;
+    }
+
+    #admin-pagina-anterior,
+    #admin-pagina-siguiente {
+        font-size: 0.78rem;
+        padding: 8px 12px;
+    }
+
+    #admin-pagina-actual {
+        font-size: 0.78rem;
+    }
+}

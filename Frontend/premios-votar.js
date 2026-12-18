@@ -27,8 +27,25 @@ function normalizar(texto) {
 }
 
 function abrirLista(busqueda = "") {
+
+    const votanteActual = selectorVotante.value;
+
     for (const opcion of lista.options) {
-        opcion.hidden = opcion.value !== "" &&
+
+        // Conservar la opción inicial.
+        if (opcion.value === "") {
+            opcion.hidden = false;
+            continue;
+        }
+
+        // Impedir que la persona se seleccione a sí misma.
+        const esVotanteActual =
+            opcion.value === votanteActual;
+
+        opcion.disabled = esVotanteActual;
+
+        opcion.hidden =
+            esVotanteActual ||
             !normalizar(opcion.textContent).includes(busqueda);
     }
 

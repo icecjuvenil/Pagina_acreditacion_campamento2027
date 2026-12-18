@@ -629,6 +629,13 @@ export async function manejarPremiosVotar(
         ) {
 
             const nominado = datos.votos[i];
+            // Impedir que una persona vote por sí misma.
+if (nominado === votante.id) {
+    return responder({
+        mensaje:
+            `No puedes votar por ti mismo en la categoría ${i + 1}.`
+    }, 400);
+}
 
             if (
                 typeof nominado !== "string" ||
@@ -768,6 +775,497 @@ export async function manejarPremiosVotar(
 
         return responder({
             mensaje: "No fue posible registrar la votación."
+        }, 500);
+    }
+}
+// ==================================================
+// API - RESULTADOS ADMINISTRATIVOS DE GLOBOS DE ORO
+// ==================================================
+
+export async function manejarPremiosResultadosAdmin(
+    request,
+    env,
+    { usuarioDeSesion, ORIGENES_PERMITIDOS }
+) {
+
+    if (request.method !== "GET") {
+        return responder({
+            mensaje: "Método no permitido."
+        }, 405);
+    }
+
+    const origen = request.headers.get("Origin");
+
+    if (!ORIGENES_PERMITIDOS.includes(origen)) {
+        return responder({
+            mensaje: "Origen no autorizado."
+        }, 403);
+    }
+
+    if (!env.DB) {
+        return responder({
+            mensaje: "Base de datos no disponible."
+        }, 503);
+    }
+
+    try {
+
+        // Validar sesión y rol administrativo.
+        const usuario = await usuarioDeSesion(request, env);
+
+        if (!usuario) {
+            return responder({
+                mensaje: "Debes iniciar sesión."
+            }, 401);
+        }
+
+        if (usuario.rol !== "ADMINISTRADOR") {
+            return responder({
+                mensaje: "Acceso exclusivo para administradores."
+            }, 403);
+        }
+
+        // Determinar la modalidad que se desea consultar.
+        const url = new URL(request.url);
+
+        const modalidad =
+            url.searchParams.get("modalidad") || "OFICIAL";
+
+        if (!["PRUEBA", "OFICIAL"].includes(modalidad)) {
+            return responder({
+                mensaje: "Modalidad no válida."
+            }, 400);
+        }
+
+        // Consultar configuración, participación y resultados.
+        const [
+            configuraciones,
+            personas,
+            resultados,
+            registros
+        ] = await env.DB.batch([
+
+            // CONFIGURACIÓN
+            env.DB.prepare(`
+                SELECT
+                    modo,
+                    prueba_abierta,
+                    oficial_abierta
+                FROM premios_configuracion
+                WHERE id = 1
+            `),
+
+            // PARTICIPANTES Y ACOMPAÑANTES
+            env.DB.prepare(`
+
+                WITH inscripciones AS (
+
+                    SELECT
+                        p.id,
+                        p.nombre_completo,
+                        p.fecha_nacimiento,
+                        p.beneficio_lider
+
+                    FROM participantes p
+
+                    INNER JOIN usuarios u
+                        ON u.id = p.usuario_id
+
+                    WHERE p.cancelada = 0
+                        AND u.activo = 1
+                        AND LOWER(TRIM(u.correo)) <> ?
+
+                        AND EXISTS (
+                            SELECT 1
+                            FROM pagos pg
+                            WHERE pg.participante_id = p.id
+                                AND pg.estado = 'APROBADO'
+                        )
+                ),
+
+                personas AS (
+
+                    SELECT
+                        id,
+                        nombre_completo,
+                        fecha_nacimiento,
+                        beneficio_lider,
+                        'participante' AS tipo
+
+                    FROM inscripciones
+
+                    UNION ALL
+
+                    SELECT
+                        a.id,
+                        a.nombre_completo,
+                        a.fecha_nacimiento,
+                        0 AS beneficio_lider,
+                        'acompanante' AS tipo
+
+                    FROM acompanantes a
+
+                    INNER JOIN inscripciones i
+                        ON i.id = a.participante_id
+                )
+
+                SELECT
+                    personas.*,
+
+                    CASE
+                        WHEN pv.id IS NOT NULL THEN 1
+                        ELSE 0
+                    END AS ya_voto
+
+                FROM personas
+
+                LEFT JOIN premios_votantes pv
+                    ON pv.votante_id = personas.id
+                    AND pv.tipo_votante = personas.tipo
+                    AND pv.modalidad = ?
+
+                ORDER BY personas.nombre_completo COLLATE NOCASE
+
+            `).bind(
+                CORREO_EXCLUIDO,
+                modalidad
+            ),
+
+            // RESULTADOS AGRUPADOS POR NOMINADO
+            env.DB.prepare(`
+
+                SELECT
+                    v.categoria_id,
+                    v.tipo_nominado,
+                    v.nominado_id,
+
+                    COALESCE(
+                        p.nombre_completo,
+                        a.nombre_completo,
+                        'Nominado no disponible'
+                    ) AS nombre_completo,
+
+                    COUNT(*) AS cantidad_votos
+
+                FROM premios_votos v
+
+                LEFT JOIN participantes p
+                    ON v.tipo_nominado = 'participante'
+                    AND p.id = v.nominado_id
+
+                LEFT JOIN acompanantes a
+                    ON v.tipo_nominado = 'acompanante'
+                    AND a.id = v.nominado_id
+
+                WHERE v.modalidad = ?
+
+                GROUP BY
+                    v.categoria_id,
+                    v.tipo_nominado,
+                    v.nominado_id
+
+                ORDER BY
+                    v.categoria_id,
+                    cantidad_votos DESC,
+                    nombre_completo COLLATE NOCASE
+
+            `).bind(modalidad),
+
+            // TOTAL HISTÓRICO DE VOTACIONES
+            env.DB.prepare(`
+                SELECT COUNT(*) AS total
+                FROM premios_votantes
+                WHERE modalidad = ?
+            `).bind(modalidad)
+
+        ]);
+
+        const configuracion =
+            configuraciones.results?.[0];
+
+        if (!configuracion) {
+            throw new Error("Configuración no disponible.");
+        }
+
+        // Aplicar las mismas condiciones de elegibilidad
+        // utilizadas durante la votación.
+        const votantes = [];
+
+        for (const persona of personas.results || []) {
+
+            const id = Number(persona.id);
+
+            const esLider =
+                Number(persona.beneficio_lider) === 1;
+
+            if (
+                !/^\d{4}-\d{2}-\d{2}$/.test(
+                    persona.fecha_nacimiento ?? ""
+                ) ||
+                persona.fecha_nacimiento >
+                    FECHA_LIMITE_NACIMIENTO
+            ) {
+                continue;
+            }
+
+            if (
+                esLider &&
+                !LIDERES_VOTANTES.includes(id)
+            ) {
+                continue;
+            }
+
+            if (
+                modalidad === "PRUEBA" &&
+                (
+                    persona.tipo !== "participante" ||
+                    !VOTANTES_PRUEBA.includes(id)
+                )
+            ) {
+                continue;
+            }
+
+            votantes.push({
+                id: `${persona.tipo}-${id}`,
+                nombreCompleto: persona.nombre_completo,
+                tipo: persona.tipo,
+                esLider,
+                yaVoto: Number(persona.ya_voto) === 1
+            });
+        }
+
+        // Calcular indicadores generales.
+        const habilitados = votantes.length;
+
+        const completados = votantes.filter(
+            persona => persona.yaVoto
+        ).length;
+
+        const pendientes = habilitados - completados;
+
+        const porcentaje = habilitados > 0
+            ? Number(
+                ((completados / habilitados) * 100).toFixed(2)
+            )
+            : 0;
+
+        // Organizar resultados por categoría.
+        const categorias = CATEGORIAS_PREMIOS.map(categoria => {
+
+            const filas = (resultados.results || []).filter(
+                fila => Number(fila.categoria_id) === categoria.id
+            );
+
+            const totalVotos = filas.reduce(
+                (total, fila) =>
+                    total + Number(fila.cantidad_votos),
+                0
+            );
+
+            let posicion = 0;
+            let votosAnteriores = null;
+
+            const ranking = filas.map((fila, indice) => {
+
+                const votos = Number(fila.cantidad_votos);
+
+                if (votos !== votosAnteriores) {
+                    posicion = indice + 1;
+                }
+
+                votosAnteriores = votos;
+
+                return {
+                    id: `${fila.tipo_nominado}-${fila.nominado_id}`,
+                    nombreCompleto: fila.nombre_completo,
+                    posicion,
+                    votos,
+
+                    porcentaje: totalVotos > 0
+                        ? Number(
+                            ((votos / totalVotos) * 100).toFixed(2)
+                        )
+                        : 0
+                };
+            });
+
+            const empate =
+                ranking.filter(persona => persona.posicion === 1)
+                    .length > 1;
+
+            return {
+                id: categoria.id,
+                nombre: categoria.nombre,
+                totalVotos,
+                empate,
+                ranking
+            };
+        });
+
+        // Entregar resultados sin vincular votos con votantes.
+        return responder({
+
+            estado: "OK",
+            modalidad,
+            configuracion,
+
+            resumen: {
+                habilitados,
+                completados,
+                pendientes,
+                porcentaje,
+
+                totalRegistrado:
+                    Number(registros.results?.[0]?.total || 0),
+
+                totalVotos: categorias.reduce(
+                    (total, categoria) =>
+                        total + categoria.totalVotos,
+                    0
+                )
+            },
+
+            categorias,
+            votantes
+
+        });
+
+    } catch (error) {
+
+        console.error(
+            "Error al consultar resultados de premios:",
+            error?.message
+        );
+
+        return responder({
+            mensaje: "No fue posible consultar los resultados."
+        }, 500);
+    }
+}
+
+// ==================================================
+// API - CONTROL ADMINISTRATIVO DE LA VOTACIÓN
+// ==================================================
+
+export async function manejarPremiosConfiguracionAdmin(
+    request,
+    env,
+    { usuarioDeSesion, ORIGENES_PERMITIDOS }
+) {
+
+    if (request.method !== "POST") {
+        return responder({
+            mensaje: "Método no permitido."
+        }, 405);
+    }
+
+    const origen = request.headers.get("Origin");
+
+    if (
+        !ORIGENES_PERMITIDOS.includes(origen) ||
+        request.headers.get("X-ICEC-Solicitud") !== "web"
+    ) {
+        return responder({
+            mensaje: "Solicitud no autorizada."
+        }, 403);
+    }
+
+    if (!env.DB) {
+        return responder({
+            mensaje: "Base de datos no disponible."
+        }, 503);
+    }
+
+    try {
+
+        const usuario = await usuarioDeSesion(request, env);
+
+        if (!usuario) {
+            return responder({
+                mensaje: "Debes iniciar sesión."
+            }, 401);
+        }
+
+        if (usuario.rol !== "ADMINISTRADOR") {
+            return responder({
+                mensaje: "Acceso exclusivo para administradores."
+            }, 403);
+        }
+
+        let datos;
+
+        try {
+            datos = await request.json();
+        } catch {
+            return responder({
+                mensaje: "Solicitud inválida."
+            }, 400);
+        }
+
+        const accion = datos?.accion;
+
+        let operacion;
+
+        if (accion === "ABRIR_OFICIAL") {
+
+            // Cerrar las pruebas y habilitar la votación oficial.
+            operacion = env.DB.prepare(`
+                UPDATE premios_configuracion
+
+                SET modo = 'OFICIAL',
+                    prueba_abierta = 0,
+                    oficial_abierta = 1,
+                    fecha_actualizacion = CURRENT_TIMESTAMP
+
+                WHERE id = 1
+            `);
+
+        } else if (accion === "CERRAR") {
+
+            // Cerrar ambas modalidades sin eliminar votos.
+            operacion = env.DB.prepare(`
+                UPDATE premios_configuracion
+
+                SET prueba_abierta = 0,
+                    oficial_abierta = 0,
+                    fecha_actualizacion = CURRENT_TIMESTAMP
+
+                WHERE id = 1
+            `);
+
+        } else {
+
+            return responder({
+                mensaje: "Acción no válida."
+            }, 400);
+
+        }
+
+        const resultado = await operacion.run();
+
+        if (resultado.meta?.changes !== 1) {
+            throw new Error(
+                "No fue posible actualizar la configuración."
+            );
+        }
+
+        return responder({
+            estado: "OK",
+
+            mensaje: accion === "ABRIR_OFICIAL"
+                ? "La votación oficial está abierta."
+                : "La votación ha sido cerrada."
+        });
+
+    } catch (error) {
+
+        console.error(
+            "Error al modificar configuración de premios:",
+            error?.message
+        );
+
+        return responder({
+            mensaje: "No fue posible modificar la votación."
         }, 500);
     }
 }
