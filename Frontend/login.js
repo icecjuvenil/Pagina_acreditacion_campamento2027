@@ -310,11 +310,17 @@ mostrarMensaje(
 );
 
 // Redirigir al participante a Mi perfil.
+
+
 if (
   usuario.rol === "PARTICIPANTE" ||
   usuario.rol === "ADMINISTRADOR"
 ) {
-  window.location.replace("perfil.html");
+  window.location.replace(
+    usuario.rol === "PARTICIPANTE"
+        ? "informacion.html"
+        : "perfil.html"
+);
   return;
 }
   } catch (error) {
@@ -427,14 +433,18 @@ document.addEventListener(
       const usuario =
         await consultarSesionActiva();
 
-      if (usuario) {
-    if (
-    usuario.rol === "PARTICIPANTE" ||
-    usuario.rol === "ADMINISTRADOR"
-) {
-    window.location.replace("perfil.html");
-    return;
-}
+    if (usuario) {
+    if (usuario.rol === "PARTICIPANTE" || usuario.rol === "ADMINISTRADOR") {
+        const vieneDePremios =
+            new URLSearchParams(window.location.search).get("destino") === "premios";
+
+        window.location.replace(
+            usuario.rol === "PARTICIPANTE" && vieneDePremios
+                ? "premios-votar.html"
+                : "perfil.html"
+        );
+        return;
+    }
 
     mostrarUsuario(usuario);
 } else {
