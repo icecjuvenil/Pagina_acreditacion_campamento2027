@@ -322,12 +322,10 @@ if (
             .get("destino") === "premios";
 
     window.location.replace(
-        vieneDePremios
-            ? "premios-votar.html"
-            : usuario.rol === "PARTICIPANTE"
-                ? "informacion.html"
-                : "perfil.html"
-    );
+    vieneDePremios
+        ? "premios-votar.html"
+        : "index.html"
+);
 
     return;
 }
@@ -452,12 +450,10 @@ document.addEventListener(
             .get("destino") === "premios";
 
     window.location.replace(
-        vieneDePremios
-            ? "premios-votar.html"
-            : usuario.rol === "PARTICIPANTE"
-                ? "informacion.html"
-                : "perfil.html"
-    );
+    vieneDePremios
+        ? "premios-votar.html"
+        : "index.html"
+);
 
     return;
 }
