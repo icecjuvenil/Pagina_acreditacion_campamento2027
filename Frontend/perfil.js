@@ -44,6 +44,30 @@ document.addEventListener("DOMContentLoaded", async () => {
         return;
     }
 
+    // Adaptar el menú de Inicio cuando existe una sesión activa.
+const esPaginaInicio = menuPrincipal.querySelector(
+    'a[href="index.html"][aria-current="page"]'
+);
+
+if (esPaginaInicio) {
+
+    const enlaceLogin = menuPrincipal.querySelector(
+        ".boton-iniciar-sesion"
+    );
+
+    const enlaceAcreditacion = menuPrincipal.querySelector(
+        ".boton-menu-acreditacion"
+    );
+
+    if (enlaceLogin) {
+        enlaceLogin.textContent = "Informaciones";
+        enlaceLogin.href = "informacion.html";
+    }
+
+    if (enlaceAcreditacion) {
+        enlaceAcreditacion.hidden = true;
+    }
+}
     // Estilos del menú.
     const estilos = document.createElement("style");
 
