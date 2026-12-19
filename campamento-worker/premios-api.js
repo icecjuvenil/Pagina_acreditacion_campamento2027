@@ -21,7 +21,8 @@ const LIDERES_NOMINADOS = [
     34, // Katherine Cubillos Arancibia
     24, // Marco Antonio Brante Brante
     27, // Natalia Avello Arancibia
-    28  // Ignacia Salinas Espinoza
+    28, // Ignacia Salinas Espinoza
+    36  // Camila Moreno Arriagada
 ];
 
 // Líderes autorizados para votar.
