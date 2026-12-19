@@ -324,7 +324,9 @@ if (
     window.location.replace(
     vieneDePremios
         ? "premios-votar.html"
-        : "index.html"
+        : usuario.rol === "PARTICIPANTE"
+            ? "informacion.html"
+            : "perfil.html"
 );
 
     return;
@@ -452,7 +454,9 @@ document.addEventListener(
     window.location.replace(
     vieneDePremios
         ? "premios-votar.html"
-        : "index.html"
+        : usuario.rol === "PARTICIPANTE"
+            ? "informacion.html"
+            : "perfil.html"
 );
 
     return;
