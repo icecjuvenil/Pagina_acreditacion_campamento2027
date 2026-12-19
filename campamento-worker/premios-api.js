@@ -20,7 +20,8 @@ const LIDERES_NOMINADOS = [
     45, // Natalia Belén Valdebenito Flores
     34, // Katherine Cubillos Arancibia
     24, // Marco Antonio Brante Brante
-    27  // Natalia Avello Arancibia
+    27, // Natalia Avello Arancibia
+    28  // Ignacia Salinas Espinoza
 ];
 
 // Líderes autorizados para votar.
