@@ -91,7 +91,7 @@ const pregunta = campo.closest("fieldset").querySelector("legend");
 const preguntas = [
     {
         titulo: "Ya viene en camino",
-        texto: "¿Quién es el que siempre dice “ya voy saliendo” cuando todavía se está bañando?"
+        texto: "¿Quién es el que siempre llega tarde?"
     },
     {
         titulo: "Por si acaso",
@@ -99,7 +99,7 @@ const preguntas = [
     },
     {
         titulo: "Batería infinita",
-        texto: "¿Quién tiene tanta energía que probablemente no va a dejar dormir a nadie en la cabaña?"
+        texto: "¿Quién tiene tanta energía que no dejará dormir a nadie?"
     },
     {
         titulo: "Reportero/a sin cámara",
