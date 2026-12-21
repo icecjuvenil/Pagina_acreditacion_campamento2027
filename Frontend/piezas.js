@@ -357,63 +357,70 @@ if (resumenInscripcion.esAdministrador === true) {
     );
 
     // Crear habitaciones privadas exclusivamente
-    // dentro de la vista administrativa.
-    if (!tarjeta && habitacion.soloAdministrador === true) {
+// dentro de la vista administrativa.
+if (!tarjeta && habitacion.soloAdministrador === true) {
 
-        const mapa = document.getElementById("mapa-piezas");
+    const mapa = document.getElementById("mapa-piezas");
+    const enfermeria = document.getElementById("bloque-enfermeria");
 
-        if (!mapa) continue;
+    if (!mapa) continue;
 
-        if (!document.getElementById("separador-piezas-privadas")) {
+    if (!document.getElementById("separador-piezas-privadas")) {
 
-            const separador = document.createElement("div");
+        const separador = document.createElement("div");
 
-            separador.id = "separador-piezas-privadas";
-            separador.className = "pasillo-mapa-piezas";
-            separador.textContent = "Habitaciones junto a Enfermería";
+        separador.id = "separador-piezas-privadas";
+        separador.className = "pasillo-mapa-piezas";
+        separador.textContent = "Habitaciones junto a Enfermería";
 
-            mapa.appendChild(separador);
-        }
+        mapa.insertBefore(separador, enfermeria);
+    }
 
-        const [codigo, ...partesNombre] =
-            habitacion.nombre.split(" - ");
+    const [codigo, ...partesNombre] =
+        habitacion.nombre.split(" - ");
 
-        const nombre = partesNombre.join(" - ");
+    const nombre = partesNombre.join(" - ");
 
-        tarjeta = document.createElement("button");
+    tarjeta = document.createElement("button");
 
-        tarjeta.type = "button";
-        tarjeta.className = "tarjeta-pieza";
-        tarjeta.disabled = true;
+    tarjeta.type = "button";
+    tarjeta.className = "tarjeta-pieza pieza-ancha";
+    tarjeta.disabled = true;
 
-        tarjeta.dataset.codigo = codigo;
-        tarjeta.dataset.nombre = nombre;
-        tarjeta.dataset.capacidad = String(habitacion.capacidad);
+    tarjeta.dataset.codigo = codigo;
+    tarjeta.dataset.nombre = nombre;
+    tarjeta.dataset.capacidad = String(habitacion.capacidad);
 
-        const etiquetaCodigo = document.createElement("span");
-        etiquetaCodigo.className = "codigo-pieza";
-        etiquetaCodigo.textContent = codigo;
+    const etiquetaCodigo = document.createElement("span");
+    etiquetaCodigo.className = "codigo-pieza";
+    etiquetaCodigo.textContent = codigo;
 
-        const etiquetaNombre = document.createElement("strong");
-        etiquetaNombre.className = "nombre-pieza";
-        etiquetaNombre.textContent = nombre;
+    const etiquetaNombre = document.createElement("strong");
+    etiquetaNombre.className = "nombre-pieza";
+    etiquetaNombre.textContent = nombre;
 
-        const capacidad = document.createElement("span");
-        capacidad.className = "capacidad-pieza";
-        capacidad.textContent = `${habitacion.capacidad} personas`;
+    const capacidad = document.createElement("span");
+    capacidad.className = "capacidad-pieza";
+    capacidad.textContent = `${habitacion.capacidad} personas`;
 
-        const estado = document.createElement("span");
-        estado.className = "estado-pieza";
+    const estado = document.createElement("span");
+    estado.className = "estado-pieza";
 
-        tarjeta.append(
-            etiquetaCodigo,
-            etiquetaNombre,
-            capacidad,
-            estado
-        );
+    tarjeta.append(
+        etiquetaCodigo,
+        etiquetaNombre,
+        capacidad,
+        estado
+    );
 
+    // E1 a la izquierda de Enfermería.
+    // E2 a la derecha de Enfermería.
+    if (codigo === "E1" && enfermeria) {
+        mapa.insertBefore(tarjeta, enfermeria);
+    } else {
         mapa.appendChild(tarjeta);
     }
+}
 
     if (!tarjeta) continue;
 

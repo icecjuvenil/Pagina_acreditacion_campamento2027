@@ -9755,3 +9755,23 @@ button[data-portada-indice][aria-pressed="true"] {
         transition: none;
     }
 }
+/* ==========================================
+   DISTRIBUCIÓN DE ENFERMERÍA
+   ========================================== */
+
+/* Centrar Enfermería en la vista de participantes */
+@media screen and (min-width: 981px) {
+    .pagina-piezas #mapa-piezas:not(:has(#separador-piezas-privadas))
+    > #bloque-enfermeria {
+        grid-column: 3;
+    }
+}
+
+/* Organizar verticalmente en tabletas y celulares */
+@media screen and (max-width: 980px) {
+    .pagina-piezas #mapa-piezas > #bloque-enfermeria,
+    .pagina-piezas #mapa-piezas > [data-codigo="E1"],
+    .pagina-piezas #mapa-piezas > [data-codigo="E2"] {
+        grid-column: 1 / -1;
+    }
+}
