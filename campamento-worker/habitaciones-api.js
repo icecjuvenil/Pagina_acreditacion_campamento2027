@@ -194,6 +194,7 @@ if (
                      ON pg.participante_id = p.id
                     WHERE h.id = ?
                     AND h.activa = 1
+AND h.solo_administrador = 0
                     AND p.cancelada = 0
                     AND p.beneficio_lider = 0
                     AND pg.estado = 'APROBADO'
@@ -220,6 +221,7 @@ if (
                      ON pg.participante_id = a.participante_id             
                         WHERE h.id = ?
                         AND h.activa = 1
+                        AND h.solo_administrador = 0
                         AND a.participante_id = ?
                         AND a.fecha_nacimiento <= '2021-01-08'
                         AND EXISTS (
@@ -351,28 +353,36 @@ if (
                 reserva.nombre_completo
             );
         }
-        const resultado = await env.DB.prepare(
-            `SELECT
-                h.id,
-                h.nombre,
-                h.genero,
-                h.capacidad,
-                COUNT(a.id) + (
-                SELECT COUNT(*)
-                FROM reservas_especiales r
-                WHERE r.habitacion_id = h.id
-            ) AS ocupados
-             FROM habitaciones h
-             LEFT JOIN asignaciones_habitaciones a
-               ON a.habitacion_id = h.id
-             WHERE h.activa = 1
-             GROUP BY
-                h.id,
-                h.nombre,
-                h.genero,
-                h.capacidad
-             ORDER BY h.id`
-        ).all();
+        const resultado = await env.DB.prepare(`
+    SELECT
+        h.id,
+        h.nombre,
+        h.genero,
+        h.capacidad,
+        h.solo_administrador,
+        COUNT(a.id) + (
+            SELECT COUNT(*)
+            FROM reservas_especiales r
+            WHERE r.habitacion_id = h.id
+        ) AS ocupados
+    FROM habitaciones h
+    LEFT JOIN asignaciones_habitaciones a
+        ON a.habitacion_id = h.id
+    WHERE h.activa = 1
+        AND (
+            h.solo_administrador = 0
+            OR ? = 1
+        )
+    GROUP BY
+        h.id,
+        h.nombre,
+        h.genero,
+        h.capacidad,
+        h.solo_administrador
+    ORDER BY h.id
+`).bind(
+    usuario.rol === "ADMINISTRADOR" ? 1 : 0
+).all();
 
         
 const habitaciones = (
