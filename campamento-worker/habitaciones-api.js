@@ -391,6 +391,7 @@ const habitaciones = (
     id: Number(h.id),
     nombre: h.nombre,
     genero: h.genero,
+    soloAdministrador: Number(h.solo_administrador) === 1,
     capacidad: Number(h.capacidad),
     ocupados: Number(h.ocupados),
     disponibles: Math.max(

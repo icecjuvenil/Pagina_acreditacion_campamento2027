@@ -350,13 +350,72 @@ if (resumenInscripcion.esAdministrador === true) {
 
         for (const habitacion of datos.habitaciones) {
 
-            const tarjeta = Array.from(tarjetas).find(t =>
-                habitacion.nombre.startsWith(
-                    `${t.dataset.codigo} - `
-                )
-            );
+    let tarjeta = Array.from(tarjetas).find(t =>
+        habitacion.nombre.startsWith(
+            `${t.dataset.codigo} - `
+        )
+    );
 
-            if (!tarjeta) continue;
+    // Crear habitaciones privadas exclusivamente
+    // dentro de la vista administrativa.
+    if (!tarjeta && habitacion.soloAdministrador === true) {
+
+        const mapa = document.getElementById("mapa-piezas");
+
+        if (!mapa) continue;
+
+        if (!document.getElementById("separador-piezas-privadas")) {
+
+            const separador = document.createElement("div");
+
+            separador.id = "separador-piezas-privadas";
+            separador.className = "pasillo-mapa-piezas";
+            separador.textContent = "Habitaciones junto a Enfermería";
+
+            mapa.appendChild(separador);
+        }
+
+        const [codigo, ...partesNombre] =
+            habitacion.nombre.split(" - ");
+
+        const nombre = partesNombre.join(" - ");
+
+        tarjeta = document.createElement("button");
+
+        tarjeta.type = "button";
+        tarjeta.className = "tarjeta-pieza";
+        tarjeta.disabled = true;
+
+        tarjeta.dataset.codigo = codigo;
+        tarjeta.dataset.nombre = nombre;
+        tarjeta.dataset.capacidad = String(habitacion.capacidad);
+
+        const etiquetaCodigo = document.createElement("span");
+        etiquetaCodigo.className = "codigo-pieza";
+        etiquetaCodigo.textContent = codigo;
+
+        const etiquetaNombre = document.createElement("strong");
+        etiquetaNombre.className = "nombre-pieza";
+        etiquetaNombre.textContent = nombre;
+
+        const capacidad = document.createElement("span");
+        capacidad.className = "capacidad-pieza";
+        capacidad.textContent = `${habitacion.capacidad} personas`;
+
+        const estado = document.createElement("span");
+        estado.className = "estado-pieza";
+
+        tarjeta.append(
+            etiquetaCodigo,
+            etiquetaNombre,
+            capacidad,
+            estado
+        );
+
+        mapa.appendChild(tarjeta);
+    }
+
+    if (!tarjeta) continue;
 
             tarjeta.dataset.capacidad =
                 String(habitacion.capacidad);
