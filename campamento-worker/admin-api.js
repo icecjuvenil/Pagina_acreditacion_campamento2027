@@ -250,8 +250,8 @@ END AS comprobante_recibido,
   totalInscripciones: pagosContabilizables.length,
 
   lideres: pagosContabilizables.filter(
-    (p) => p.tipoParticipante === "Líder"
-  ).length,
+    (p) => p.tipoParticipante === "Líder" && !p.cancelada
+).length,
 
   jovenes: Number(resultadoEdades?.jovenes || 0),
 
