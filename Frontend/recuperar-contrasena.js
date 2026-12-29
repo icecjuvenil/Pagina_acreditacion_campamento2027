@@ -4,7 +4,7 @@
  * Solicitar recuperación de contraseña
  */
 
-const API_RECUPERACION = "https://api.icec.cl";
+const API_RECUPERACION = "http://localhost:8787";
 
 document.addEventListener("DOMContentLoaded", () => {
 

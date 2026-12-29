@@ -89,7 +89,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     try {
         const respuesta = await fetch(
-            "https://api.icec.cl/api/resumen",
+            "http://localhost:8787/api/resumen",
             {
                 method: "GET",
                 credentials: "include",
@@ -138,7 +138,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     try {
         const respuesta = await fetch(
-            "https://api.icec.cl/api/resumen",
+            "http://localhost:8787/api/resumen",
             {
                 method: "GET",
                 credentials: "include",
@@ -203,7 +203,7 @@ if (resumenInscripcion.esAdministrador === true) {
 
     try {
         const respuesta = await fetch(
-            "https://api.icec.cl/api/habitaciones",
+            "http://localhost:8787/api/habitaciones",
             {
                 method: "GET",
                 credentials: "include",
@@ -1120,7 +1120,7 @@ if (principal && principal.beneficioLider !== true) {
             try {
                 // Consultar las habitaciones reales de D1.
                 const respuestaHabitaciones = await fetch(
-                    "https://api.icec.cl/api/habitaciones",
+                    "http://localhost:8787/api/habitaciones",
                     {
                         method: "GET",
                         credentials: "include",
@@ -1152,7 +1152,7 @@ if (principal && principal.beneficioLider !== true) {
 
                 // Enviar la asignación al backend.
                 const respuestaReserva = await fetch(
-                    "https://api.icec.cl/api/habitaciones",
+                    "http://localhost:8787/api/habitaciones",
                     {
                         method: "POST",
                         credentials: "include",
@@ -1276,7 +1276,7 @@ if (principal && principal.beneficioLider !== true) {
 
     async function cargarDisponibilidadD1() {
         const respuesta = await fetch(
-            "https://api.icec.cl/api/habitaciones",
+            "http://localhost:8787/api/habitaciones",
             {
                 method: "GET",
                 credentials: "include",

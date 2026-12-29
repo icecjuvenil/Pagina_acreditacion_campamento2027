@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     if (!menuPrincipal) return;
 
-    const API = "https://api.icec.cl";
+    const API = "http://localhost:8787";
 
     // Mostrar el menú solo si existe una sesión activa.
     let usuario;

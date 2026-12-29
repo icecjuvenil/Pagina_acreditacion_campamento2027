@@ -7,7 +7,7 @@
 
 document.addEventListener("DOMContentLoaded", cargarMiPerfil);
 
-const API_PERFIL = "https://api.icec.cl";
+const API_PERFIL = "http://localhost:8787";
 
 function obtenerElemento(id) {
     return document.getElementById(id);

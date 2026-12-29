@@ -97,7 +97,7 @@ formulario.addEventListener("submit", async (evento) => {
     let respuestaExitosa = false;
     try {
         const respuesta = await fetch(
-            "https://api.icec.cl/api/nueva-contrasena",
+            "http://localhost:8787/api/nueva-contrasena",
             {
                 method: "POST",
                 headers: {

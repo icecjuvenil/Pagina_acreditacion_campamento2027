@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     try {
         const respuesta = await fetch(
-            "https://api.icec.cl/api/resumen",
+            "http://localhost:8787/api/resumen",
             {
                 method: "GET",
                 credentials: "include",
@@ -110,7 +110,7 @@ async function mostrarHabitacionesAsignadas(datos) {
     if (!contenedor) return;
 
     const respuesta = await fetch(
-        "https://api.icec.cl/api/habitaciones",
+        "http://localhost:8787/api/habitaciones",
         {
             method: "GET",
             credentials: "include",

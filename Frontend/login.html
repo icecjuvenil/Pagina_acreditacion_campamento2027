@@ -23,7 +23,6 @@
     <!-- Cloudflare Turnstile -->
     <script
         src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-        async
         defer>
     </script>
 </head>
@@ -211,6 +210,13 @@
                     </div> -->
                     <!-- CLAVE DE PRUEBA LOCAL -->
                     <div class="cf-turnstile" data-sitekey="0x4AAAAAAFsHJQwPGsRUwZEf"></div>
+                    <!-- Usar la clave pública de ICEC Local al abrir el login en localhost. -->
+                    <script>
+                        if (window.location.hostname === "localhost") {
+                            const widget = document.querySelector(".cf-turnstile");
+                            widget.dataset.sitekey = "0x4AAAAAAGfIrSRLkSOfRoUk";
+                        }
+                    </script>
 
                     <!-- MENSAJES DEL SISTEMA -->
                     <p

@@ -388,7 +388,7 @@
     <script>
 
         const API_ADMIN =
-            "https://api.icec.cl/api/admin/pagos";
+            "http://localhost:8787/api/admin/pagos";
 
         const mensaje = document.getElementById(
             "admin-mensaje"
@@ -554,7 +554,7 @@ async function confirmarCancelacion(pago) {
     
     try {
         const respuesta = await fetch(
-            `https://api.icec.cl/api/admin/inscripciones/${pago.participanteId}/cancelar`,
+            `http://localhost:8787/api/admin/inscripciones/${pago.participanteId}/cancelar`,
             {
                 method: "POST",
                 credentials: "include",
@@ -888,7 +888,7 @@ botonDetalles.addEventListener(
         try {
 
             const respuesta = await fetch(
-                `https://api.icec.cl/api/admin/inscripciones/${pago.participanteId}`,
+                `http://localhost:8787/api/admin/inscripciones/${pago.participanteId}`,
                 {
                     method: "GET",
                     credentials: "include",
@@ -1089,7 +1089,7 @@ botonComprobante.addEventListener("click", async () => {
     try {
 
         const respuesta = await fetch(
-            `https://api.icec.cl/api/admin/comprobantes/${pagoDetalle.id}`,
+            `http://localhost:8787/api/admin/comprobantes/${pagoDetalle.id}`,
             {
                 method: "GET",
                 credentials: "include",
@@ -1204,7 +1204,7 @@ if (pagoDetalle.comprobanteEfectivoRecibido) {
 
         try {
             const respuesta = await fetch(
-                `https://api.icec.cl/api/admin/comprobantes/${pagoDetalle.id}?tipo=EFECTIVO`,
+                `http://localhost:8787/api/admin/comprobantes/${pagoDetalle.id}?tipo=EFECTIVO`,
                 {
                     method: "GET",
                     credentials: "include",
@@ -1312,7 +1312,7 @@ const confirmar = confirm(
 
     try {
         const respuesta = await fetch(
-            `https://api.icec.cl/api/admin/pagos/${pagoDetalle.id}/revision`,
+            `http://localhost:8787/api/admin/pagos/${pagoDetalle.id}/revision`,
             {
                 method: "POST",
                 credentials: "include",
@@ -1398,7 +1398,7 @@ botonRechazar.addEventListener("click", async () => {
     try {
 
         const respuesta = await fetch(
-            `https://api.icec.cl/api/admin/pagos/${pagoDetalle.id}/revision`,
+            `http://localhost:8787/api/admin/pagos/${pagoDetalle.id}/revision`,
             {
                 method: "POST",
                 credentials: "include",
@@ -1685,7 +1685,7 @@ botonExportarExcel.addEventListener("click", async () => {
 
     try {
         const respuesta = await fetch(
-            "https://api.icec.cl/api/admin/exportacion",
+            "http://localhost:8787/api/admin/exportacion",
             {
                 credentials: "include",
                 cache: "no-store"
@@ -1962,7 +1962,7 @@ botonCerrarSesion.addEventListener(
         try {
 
             const respuesta = await fetch(
-                "https://api.icec.cl/api/logout",
+                "http://localhost:8787/api/logout",
                 {
                     method: "POST",
                     credentials: "include",

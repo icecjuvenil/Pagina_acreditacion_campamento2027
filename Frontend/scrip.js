@@ -5,7 +5,7 @@
  */
 
 const API_CAMPAMENTO =
-    "https://api.icec.cl";
+    "http://localhost:8787";
 
 // Funcion que prepara la comunicacion entre formulario y API
 async function enviarRegistroCampamento(datos) {

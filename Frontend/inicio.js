@@ -240,7 +240,7 @@
 async function actualizarCuposDisponibles() {
     try {
         const respuesta = await fetch(
-            "https://api.icec.cl/api/cupos",
+            "http://localhost:8787/api/cupos",
             {
                 method: "GET",
                 cache: "no-store"

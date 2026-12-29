@@ -5,8 +5,8 @@
  */
 
 const API_ACOMPANANTES =
-  //"https://api.icec.cl";
-  "https://api.icec.cl";
+  //"http://localhost:8787";
+  "http://localhost:8787";
 
 const formularioAcompanante = document.getElementById(
   "formulario-acompanante"
