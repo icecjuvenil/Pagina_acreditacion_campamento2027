@@ -25,12 +25,7 @@ const LIDERES_NOMINADOS = [
     36  // Camila Moreno Arriagada
 ];
 
-// Líderes autorizados para votar.
-const LIDERES_VOTANTES = [
-    ...LIDERES_NOMINADOS,
-    22, // Carlos Moises Miranda Arriagada
-    35  // Yanina Stephanie Salinas Andreus
-];
+
 
 // ==================================================
 // CONFIGURACIÓN DE LA VOTACIÓN
@@ -357,13 +352,7 @@ async function consultarVotantesPremios(env, usuario) {
             continue;
         }
 
-        // Validar líderes autorizados.
-        if (
-            esLider &&
-            !LIDERES_VOTANTES.includes(id)
-        ) {
-            continue;
-        }
+
 
         // En modalidad de prueba, únicamente
         // las personas expresamente autorizadas.
@@ -1010,12 +999,7 @@ export async function manejarPremiosResultadosAdmin(
                 continue;
             }
 
-            if (
-                esLider &&
-                !LIDERES_VOTANTES.includes(id)
-            ) {
-                continue;
-            }
+
 
             if (
                 modalidad === "PRUEBA" &&
