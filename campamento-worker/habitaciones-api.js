@@ -429,11 +429,130 @@ const habitaciones = (
             nombreHabitacion: a.nombre_habitacion
         }));
 
-        return responder({
-            estado: "OK",
-            habitaciones,
-            asignaciones
-        });
+        // ==========================================
+// RESUMEN DE ALOJAMIENTO PARA ADMINISTRADORES
+// ==========================================
+
+let resumenAlojamiento = null;
+
+if (usuario.rol === "ADMINISTRADOR") {
+
+    const resumen = await env.DB.prepare(`
+        WITH personas AS (
+
+            SELECT
+                p.id,
+                p.nombre_completo,
+                'principal' AS tipo
+
+            FROM participantes p
+            INNER JOIN usuarios u
+                ON u.id = p.usuario_id
+
+            WHERE p.cancelada = 0
+                AND p.fecha_nacimiento <= '2021-01-08'
+                AND LOWER(TRIM(u.correo)) <>
+                    'brantemarcoantonio@gmail.com'
+
+            UNION ALL
+
+            SELECT
+                a.id,
+                a.nombre_completo,
+                'acompanante' AS tipo
+
+            FROM acompanantes a
+            INNER JOIN participantes p
+                ON p.id = a.participante_id
+            INNER JOIN usuarios u
+                ON u.id = p.usuario_id
+
+            WHERE p.cancelada = 0
+                AND a.fecha_nacimiento <= '2021-01-08'
+                AND LOWER(TRIM(u.correo)) <>
+                    'brantemarcoantonio@gmail.com'
+        ),
+
+        estado AS (
+
+            SELECT
+                persona.*,
+
+                CASE WHEN EXISTS (
+
+                    SELECT 1
+                    FROM asignaciones_habitaciones ah
+                    INNER JOIN habitaciones h
+                        ON h.id = ah.habitacion_id
+
+                    WHERE h.activa = 1
+                        AND (
+                            (persona.tipo = 'principal'
+                                AND ah.participante_id = persona.id)
+                            OR
+                            (persona.tipo = 'acompanante'
+                                AND ah.acompanante_id = persona.id)
+                        )
+
+                ) OR EXISTS (
+
+                    SELECT 1
+                    FROM reservas_especiales r
+                    INNER JOIN habitaciones h
+                        ON h.id = r.habitacion_id
+
+                    WHERE h.activa = 1
+                        AND LOWER(TRIM(r.nombre_completo)) =
+                            LOWER(TRIM(persona.nombre_completo))
+
+                )
+
+                THEN 1
+                ELSE 0
+
+                END AS asignada
+
+            FROM personas persona
+        )
+
+        SELECT
+            COUNT(*) AS total_asistentes,
+            COALESCE(SUM(asignada), 0) AS con_habitacion,
+            COUNT(*) - COALESCE(SUM(asignada), 0) AS sin_habitacion,
+
+            (
+                SELECT COUNT(*)
+                FROM asignaciones_habitaciones ah
+                INNER JOIN habitaciones h
+                    ON h.id = ah.habitacion_id
+                WHERE h.activa = 1
+            ) + (
+                SELECT COUNT(*)
+                FROM reservas_especiales r
+                INNER JOIN habitaciones h
+                    ON h.id = r.habitacion_id
+                WHERE h.activa = 1
+            ) AS cupos_ocupados
+
+        FROM estado
+    `).first();
+
+    resumenAlojamiento = {
+        totalAsistentes: Number(resumen.total_asistentes),
+        conHabitacion: Number(resumen.con_habitacion),
+        sinHabitacion: Number(resumen.sin_habitacion),
+        cuposOcupados: Number(resumen.cupos_ocupados)
+    };
+}
+
+return responder({
+    estado: "OK",
+    habitaciones,
+    asignaciones,
+    ...(resumenAlojamiento !== null
+        ? { resumenAlojamiento }
+        : {})
+});
 
 
     } catch (error) {
