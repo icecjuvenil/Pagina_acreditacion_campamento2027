@@ -34,6 +34,127 @@ document.addEventListener("DOMContentLoaded", async () => {
             .replace(/[\u0300-\u036f]/g, "");
     }
 
+// ==================================================
+// BUSCADOR DE OCUPANTES DE HABITACIONES
+// ==================================================
+
+function inicializarBuscadorHabitaciones() {
+
+    const buscador = document.getElementById(
+        "buscar-ocupante-pieza"
+    );
+
+    const botonLimpiar = document.getElementById(
+        "limpiar-busqueda-pieza"
+    );
+
+    const resultado = document.getElementById(
+        "resultado-busqueda-pieza"
+    );
+
+    const contenedor = document.querySelector(
+        ".buscador-ocupantes-piezas"
+    );
+
+    if (!buscador || !botonLimpiar || !resultado || !contenedor) {
+        return;
+    }
+
+    contenedor.hidden = false;
+
+    function buscarOcupante() {
+
+        const consulta = normalizarTexto(buscador.value);
+
+        const tarjetas = document.querySelectorAll(
+            ".tarjeta-pieza"
+        );
+
+        let coincidencias = 0;
+
+        resultado.replaceChildren();
+
+        tarjetas.forEach(tarjeta => {
+
+            tarjeta.classList.remove(
+                "habitacion-encontrada",
+                "habitacion-sin-coincidencia"
+            );
+
+            const ocupantes = tarjeta.querySelectorAll(
+                ".lista-ocupantes-pieza span"
+            );
+
+            let encontrada = false;
+
+            ocupantes.forEach(ocupante => {
+
+                ocupante.classList.remove(
+                    "ocupante-encontrado"
+                );
+
+                const nombre = ocupante.textContent
+                    .replace(/^•\s*/, "")
+                    .trim();
+
+                if (
+                    consulta &&
+                    nombre !== "Sin personas asignadas" &&
+                    normalizarTexto(nombre).includes(consulta)
+                ) {
+
+                    encontrada = true;
+                    coincidencias++;
+
+                    ocupante.classList.add(
+                        "ocupante-encontrado"
+                    );
+
+                    const item = document.createElement("div");
+
+                    item.className = "resultado-ocupante-pieza";
+
+                    item.textContent =
+                        `${nombre} — ${tarjeta.dataset.codigo} - ` +
+                        `${tarjeta.dataset.nombre}`;
+
+                    resultado.appendChild(item);
+                }
+
+            });
+
+            if (consulta) {
+
+                tarjeta.classList.add(
+                    encontrada
+                        ? "habitacion-encontrada"
+                        : "habitacion-sin-coincidencia"
+                );
+
+            }
+
+        });
+
+        if (consulta && coincidencias === 0) {
+
+            resultado.textContent =
+                "No se encontraron participantes con ese nombre.";
+
+        }
+
+    }
+
+    buscador.addEventListener("input", buscarOcupante);
+
+    botonLimpiar.addEventListener("click", () => {
+
+        buscador.value = "";
+        buscarOcupante();
+        buscador.focus();
+
+    });
+
+}
 
     // Convierte el género registrado al valor usado por las piezas.
     function normalizarGenero(genero) {
@@ -229,13 +350,79 @@ if (resumenInscripcion.esAdministrador === true) {
 
         for (const habitacion of datos.habitaciones) {
 
-            const tarjeta = Array.from(tarjetas).find(t =>
-                habitacion.nombre.startsWith(
-                    `${t.dataset.codigo} - `
-                )
-            );
+    let tarjeta = Array.from(tarjetas).find(t =>
+        habitacion.nombre.startsWith(
+            `${t.dataset.codigo} - `
+        )
+    );
 
-            if (!tarjeta) continue;
+    // Crear habitaciones privadas exclusivamente
+// dentro de la vista administrativa.
+if (!tarjeta && habitacion.soloAdministrador === true) {
+
+    const mapa = document.getElementById("mapa-piezas");
+    const enfermeria = document.getElementById("bloque-enfermeria");
+
+    if (!mapa) continue;
+
+    if (!document.getElementById("separador-piezas-privadas")) {
+
+        const separador = document.createElement("div");
+
+        separador.id = "separador-piezas-privadas";
+        separador.className = "pasillo-mapa-piezas";
+        separador.textContent = "Habitaciones junto a Enfermería";
+
+        mapa.insertBefore(separador, enfermeria);
+    }
+
+    const [codigo, ...partesNombre] =
+        habitacion.nombre.split(" - ");
+
+    const nombre = partesNombre.join(" - ");
+
+    tarjeta = document.createElement("button");
+
+    tarjeta.type = "button";
+    tarjeta.className = "tarjeta-pieza pieza-ancha";
+    tarjeta.disabled = true;
+
+    tarjeta.dataset.codigo = codigo;
+    tarjeta.dataset.nombre = nombre;
+    tarjeta.dataset.capacidad = String(habitacion.capacidad);
+
+    const etiquetaCodigo = document.createElement("span");
+    etiquetaCodigo.className = "codigo-pieza";
+    etiquetaCodigo.textContent = codigo;
+
+    const etiquetaNombre = document.createElement("strong");
+    etiquetaNombre.className = "nombre-pieza";
+    etiquetaNombre.textContent = nombre;
+
+    const capacidad = document.createElement("span");
+    capacidad.className = "capacidad-pieza";
+    capacidad.textContent = `${habitacion.capacidad} personas`;
+
+    const estado = document.createElement("span");
+    estado.className = "estado-pieza";
+
+    tarjeta.append(
+        etiquetaCodigo,
+        etiquetaNombre,
+        capacidad,
+        estado
+    );
+
+    // E1 a la izquierda de Enfermería.
+    // E2 a la derecha de Enfermería.
+    if (codigo === "E1" && enfermeria) {
+        mapa.insertBefore(tarjeta, enfermeria);
+    } else {
+        mapa.appendChild(tarjeta);
+    }
+}
+
+    if (!tarjeta) continue;
 
             tarjeta.dataset.capacidad =
                 String(habitacion.capacidad);
@@ -310,8 +497,29 @@ if (resumenInscripcion.esAdministrador === true) {
             contador.textContent =
                 `${disponibles} cupos disponibles`;
         }
+// ==========================================
+// EXPORTACIÓN PDF EXCLUSIVA PARA ADMINISTRADORES
+// ==========================================
 
-    } catch (error) {
+const botonExportar = document.getElementById(
+    "boton-exportar-piezas"
+);
+
+if (
+    botonExportar &&
+    resumenInscripcion.esAdministrador === true
+) {
+    botonExportar.hidden = false;
+    botonExportar.disabled = false;
+
+    botonExportar.addEventListener("click", () => {
+        window.print();
+    });
+}
+// Activar buscador de habitaciones para administradores.
+inicializarBuscadorHabitaciones();
+
+} catch (error) {
         console.error(error);
         if (mensaje) {
             mensaje.textContent =
@@ -1474,6 +1682,10 @@ if (principal && principal.beneficioLider !== true) {
         await cargarDisponibilidadD1();
         actualizarPiezas();
         actualizarResumen();
+
+    // Activar buscador para participantes.
+    inicializarBuscadorHabitaciones();
+
     } catch (error) {
         console.error(
             "Error al cargar habitaciones:",

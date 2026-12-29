@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Administración Globos de Oro | ICEC 2027</title>
+
+    <link rel="icon"
+          type="image/png"
+          href="Logos/logo-elegidos-blanco.jpg">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js" defer></script>
+
+    <script src="admin-premios.js" defer></script>
+</head>
+
+<body class="pagina-admin">
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado">
+
+        <a href="admin.html" class="marca">
+            <img src="Logos/logo-elegidos.png"
+                 alt="Logo Elegidos ICEC Juvenil">
+
+            <span>ICEC Juvenil</span>
+        </a>
+
+        <nav class="menu-principal admin-menu"
+             aria-label="Navegación administrativa">
+
+            <a href="admin.html">
+                Volver a Administración
+            </a>
+
+        </nav>
+
+    </header>
+
+    <main class="admin-contenido">
+
+        <!-- PRESENTACIÓN -->
+        <section class="admin-cabecera">
+
+            <div>
+                <h1>🏆 Premios Globos de Oro</h1>
+
+                <p>Administración de la votación del Campamento ICEC 2027.</p>
+            </div>
+
+        </section>
+
+
+        <!-- MENSAJES DEL SISTEMA -->
+        <p id="premios-admin-mensaje"
+           class="admin-mensaje"
+           role="status"
+           aria-live="polite">
+
+            Verificando permisos de administración...
+
+        </p>
+
+
+        <!-- CONTENIDO PROTEGIDO -->
+        <div id="premios-admin-datos" hidden>
+
+            <!-- CONFIGURACIÓN -->
+            <section class="admin-panel">
+
+                <div class="admin-panel-cabecera">
+
+                    <div>
+                        <h2>Control de la votación</h2>
+
+                        <p id="premios-admin-estado">
+                            Consultando estado...
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="admin-acciones">
+
+                    <button type="button"
+                            id="premios-admin-abrir"
+                            class="admin-boton admin-boton--principal"
+                            disabled>
+                        Abrir votación oficial
+                    </button>
+
+                    <button type="button"
+                            id="premios-admin-cerrar"
+                            class="admin-boton"
+                            disabled>
+                        Cerrar votación
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- MODALIDAD DE RESULTADOS -->
+            <section class="admin-panel">
+
+                <div class="admin-panel-cabecera">
+
+                    <div>
+                        <h2>Consultar resultados</h2>
+                    </div>
+
+                    <div class="admin-acciones">
+
+                        <label for="premios-admin-modalidad">
+                            Modalidad:
+                        </label>
+
+                        <select id="premios-admin-modalidad">
+
+                            <option value="PRUEBA">
+                                Votación de prueba
+                            </option>
+
+                            <option value="OFICIAL" selected>
+                                Votación oficial
+                            </option>
+
+                        </select>
+
+                        <button type="button"
+                                id="premios-admin-actualizar"
+                                class="admin-boton"
+                                disabled>
+                            Actualizar
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- INDICADORES GENERALES -->
+            <section class="admin-indicadores"
+                     aria-label="Resumen de participación">
+
+                <article class="admin-indicador">
+                    <span>Personas habilitadas</span>
+                    <strong id="premios-admin-habilitados">--</strong>
+                    <small>Total de votantes autorizados</small>
+                </article>
+
+                <article class="admin-indicador">
+                    <span>Personas que votaron</span>
+                    <strong id="premios-admin-votantes">--</strong>
+                    <small>Votaciones completadas</small>
+                </article>
+
+                <article class="admin-indicador">
+                    <span>Votaciones pendientes</span>
+                    <strong id="premios-admin-pendientes">--</strong>
+                    <small>Personas que todavía no votan</small>
+                </article>
+
+                <article class="admin-indicador">
+                    <span>Participación</span>
+                    <strong id="premios-admin-porcentaje">--</strong>
+                    <small>Porcentaje de participación</small>
+                </article>
+
+            </section>
+
+
+            <!-- RESULTADOS POR CATEGORÍA -->
+            <section class="admin-panel">
+
+                <div class="admin-panel-cabecera">
+
+                    <div>
+                        <h2>Resultados por categoría</h2>
+                        <p>Distribución de votos y posición de los nominados.</p>
+                    </div>
+
+                    <div class="admin-acciones">
+
+                        <label for="premios-admin-categoria">
+                            Categoría:
+                        </label>
+
+                        <select id="premios-admin-categoria"
+                                disabled>
+                            <option value="">
+                                Selecciona una categoría
+                            </option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <p id="premios-admin-empate" hidden></p>
+
+                <!-- GRÁFICO DE RESULTADOS -->
+                <div id="premios-admin-grafico"></div>
+
+                <div class="admin-tabla-contenedor">
+
+                    <table class="admin-tabla">
+
+                        <thead>
+                            <tr>
+                                <th>Posición</th>
+                                <th>Nominado</th>
+                                <th>Votos</th>
+                                <th>Porcentaje</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="premios-admin-resultados">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- CONTROL DE PARTICIPACIÓN -->
+            <section class="admin-panel">
+
+                <div class="admin-panel-cabecera">
+
+                    <div>
+                        <h2>Control de participación</h2>
+
+                        <p>Consulta quiénes han completado su votación.</p>
+                    </div>
+
+                    <div class="admin-acciones">
+
+                        <input type="search"
+                               id="premios-admin-buscar"
+                               placeholder="Buscar por nombre"
+                               aria-label="Buscar votante"
+                               autocomplete="off">
+
+                        <select id="premios-admin-filtro"
+                                aria-label="Filtrar estado de votación">
+
+                            <option value="TODOS">Todos</option>
+                            <option value="VOTO">Ya votaron</option>
+                            <option value="PENDIENTE">Pendientes</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="admin-tabla-contenedor">
+
+                    <table class="admin-tabla">
+
+                        <thead>
+                            <tr>
+                                <th>Nombre completo</th>
+                                <th>Tipo de participante</th>
+                                <th>Estado de votación</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="premios-admin-participacion">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- EXPORTACIÓN -->
+            <section class="admin-panel">
+
+                <div class="admin-panel-cabecera">
+
+                    <div>
+                        <h2>Exportar resultados</h2>
+                    </div>
+
+                    <div class="admin-acciones">
+
+                        <button type="button"
+                                id="premios-admin-excel"
+                                class="admin-boton admin-boton--principal"
+                                disabled>
+                            Exportar Excel
+                        </button>
+
+                        <button type="button"
+                                id="premios-admin-pdf"
+                                class="admin-boton"
+                                disabled>
+                            Imprimir / Guardar PDF
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

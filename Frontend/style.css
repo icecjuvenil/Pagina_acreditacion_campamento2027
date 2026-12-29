@@ -8129,3 +8129,1649 @@ body:has(#formulario-nueva-contrasena)
         width: 100%;
     }
 }
+
+/* ==================================================
+   PREMIOS GLOBOS DE ORO
+   ================================================== */
+
+/* Estilo compartido por Comenzar votación y Siguiente. */
+.pagina-premios .premios-boton-votar,
+.tarjeta-informacion-acreditado #premios-siguiente {
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 8px;
+    background-color: var(--dorado-claro);
+    color: var(--color-oscuro);
+    font: inherit;
+    font-weight: 700;
+}
+
+.pagina-premios .premios-boton-votar:hover,
+.tarjeta-informacion-acreditado #premios-siguiente:hover:enabled {
+    background-color: var(--dorado-medio);
+}
+
+.tarjeta-informacion-acreditado:has(#premios-siguiente) #premios-anterior:hover:enabled {
+    background-color: var(--dorado-claro);
+}
+
+.pagina-premios .premios-boton-votar:focus-visible,
+.tarjeta-informacion-acreditado :is(#buscar-nominado, #premios-siguiente):focus-visible {
+    outline: 2px solid var(--dorado-claro);
+    outline-offset: 4px;
+}
+
+/* Portada de Premios. */
+body.pagina-premios {
+    min-height: 100dvh;
+    display: grid;
+    grid-template-rows: auto 1fr;
+}
+
+.pagina-premios .premios-contenido {
+    display: grid;
+}
+
+.pagina-premios .premios-portada {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: center;
+    padding: clamp(28px, 5vw, 80px);
+    background-color: var(--verde-profundo);
+}
+
+.pagina-premios .premios-portada-imagen {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 65% center;
+}
+
+.pagina-premios .premios-portada-texto {
+    max-width: 620px;
+    color: var(--blanco);
+}
+
+.pagina-premios .premios-portada-etiqueta {
+    margin: 0 0 12px;
+    color: var(--dorado-claro);
+    font-weight: 700;
+}
+
+.pagina-premios .premios-portada h1 {
+    margin: 0 0 16px;
+    color: inherit;
+    font-size: clamp(36px, 5vw, 76px);
+    line-height: 1.05;
+}
+
+.pagina-premios .premios-boton-votar {
+    display: inline-block;
+    margin-top: 24px;
+    text-decoration: none;
+}
+
+@media (max-width: 700px) {
+    .pagina-premios .premios-portada::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-color: rgb(13 37 21 / 64%);
+    }
+
+    .pagina-premios .premios-portada-texto {
+        position: relative;
+    }
+}
+
+/* Tarjeta de votación. */
+.tarjeta-informacion-acreditado:has(#premios-siguiente) {
+    --espacio-tarjeta: clamp(18px, 4vw, 36px);
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: 760px;
+    margin-inline: auto;
+    padding: 0;
+    box-sizing: border-box;
+    border: 1px solid var(--dorado-medio);
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: var(--crema);
+    color: var(--verde-profundo);
+    box-shadow: 0 12px 28px rgb(37 30 23 / 14%);
+
+    > :is(.premios-cabecera-pregunta, fieldset) {
+        grid-column: 1 / -1;
+    }
+
+    .premios-cabecera-pregunta {
+        padding: 24px var(--espacio-tarjeta);
+        border-bottom: 4px solid var(--dorado-medio);
+        background-color: var(--verde-profundo);
+        text-align: center;
+    }
+
+    #premios-progreso {
+        margin: 0 0 8px;
+        color: var(--dorado-claro);
+        font-weight: 700;
+    }
+
+    #titulo-pregunta {
+        margin: 0;
+        color: var(--blanco);
+        font-size: clamp(32px, 5vw, 48px);
+        line-height: 1.05;
+    }
+
+    fieldset {
+        min-inline-size: 0;
+        margin: 24px var(--espacio-tarjeta) 0;
+        padding: 0;
+        border: 0;
+    }
+
+    legend {
+        margin-bottom: 20px;
+        padding: 0;
+        font-size: clamp(18px, 2.5vw, 24px);
+        font-weight: 700;
+        line-height: 1.4;
+    }
+
+    label[for="buscar-nominado"] {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 700;
+    }
+
+    #buscar-nominado {
+        display: block;
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 16px;
+        box-sizing: border-box;
+        border: 1px solid var(--verde-profundo);
+        border-radius: 10px;
+        background-color: var(--color-fondo-tarjeta);
+        color-scheme: light;
+        color: var(--texto);
+        font: inherit;
+    }
+
+    #nominado:not([hidden]) {
+        display: block;
+        width: 100%;
+        margin-top: 8px;
+        padding: 8px 12px;
+        box-sizing: border-box;
+        border: 1px solid var(--dorado-medio);
+        border-radius: 10px;
+        background-color: var(--crema);
+        color: var(--verde-profundo);
+        color-scheme: light;
+        font: inherit;
+
+        option {
+            padding: 6px 8px;
+        }
+    }
+
+    #premios-anterior:not([hidden]) {
+        grid-area: 3 / 1;
+        justify-self: start;
+        margin: 24px 0 var(--espacio-tarjeta) var(--espacio-tarjeta);
+        padding: 12px 24px;
+        border: 1px solid var(--verde-profundo);
+        border-radius: 8px;
+        background-color: transparent;
+        color: var(--verde-profundo);
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    #premios-siguiente {
+        grid-area: 3 / 2;
+        justify-self: end;
+        margin: 24px var(--espacio-tarjeta) var(--espacio-tarjeta) 0;
+        cursor: pointer;
+    }
+
+    #premios-siguiente:disabled {
+        opacity: 0.55;
+        cursor: default;
+    }
+}
+
+/* Pantalla de selección de la persona que va a votar. */
+#premios-elegir-votante {
+    --espacio-votante: clamp(18px, 4vw, 36px);
+
+    max-width: 640px;
+    margin-inline: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--dorado-medio);
+    border-radius: 20px;
+    background-color: var(--crema);
+
+    h1 {
+        margin: 0;
+        padding: 24px var(--espacio-votante);
+        border-bottom: 4px solid var(--dorado-medio);
+        background-color: var(--verde-profundo);
+        color: var(--blanco);
+        text-align: center;
+    }
+
+    label {
+        display: block;
+        margin: 24px var(--espacio-votante) 8px;
+        color: var(--verde-profundo);
+        font-weight: 700;
+    }
+
+    select {
+        display: block;
+        width: calc(100% - 2 * var(--espacio-votante));
+        margin-inline: var(--espacio-votante);
+        padding: 12px;
+        box-sizing: border-box;
+        border: 1px solid var(--verde-profundo);
+        border-radius: 10px;
+        background-color: var(--color-fondo-tarjeta);
+        color: var(--texto);
+        font: inherit;
+    }
+
+    button {
+        display: block;
+        margin: 24px var(--espacio-votante) var(--espacio-votante) auto;
+        padding: 12px 24px;
+        border: 0;
+        border-radius: 8px;
+        background-color: var(--dorado-claro);
+        color: var(--color-oscuro);
+        font: inherit;
+        font-weight: 700;
+    }
+
+    button:disabled {
+        opacity: 0.55;
+    }
+}
+
+/* Tarjetas de la pantalla «Revisa tus votos». */
+.premios-lista-votos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem;
+    margin: 0;
+    padding: 0;
+    list-style-position: inside;
+    color: var(--verde-profundo);
+}
+
+.premios-lista-votos > li {
+    --ancho-franja: clamp(4rem, 28%, 8rem);
+
+    position: relative;
+    padding: 0.5rem 0.75rem;
+    padding-inline-end: calc(var(--ancho-franja) + 0.5rem);
+    overflow: hidden;
+    border: 1px solid var(--gris-borde);
+    border-radius: 0.625rem;
+    background-color: var(--color-fondo-tarjeta);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.premios-lista-votos > li > .premios-ilustracion {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    width: var(--ancho-franja);
+    height: 100%;
+    object-fit: fill;
+}
+
+.premios-lista-votos > li > span {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--texto);
+    font-size: 0.9rem;
+    line-height: 1.3;
+}
+
+.premios-lista-votos > li:has(> .premios-ilustracion[src$="/mas_chistoso.png"]),
+.premios-lista-votos > li:has(> .premios-ilustracion[src$="/por_si_a_caso.png"]) {
+    --ancho-franja: clamp(4.5rem, 35%, 9.5rem);
+}
+
+@media (max-width: 600px) {
+    .premios-lista-votos {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* El diseño de cierre se aplica cuando el resumen con la copa está visible. */
+.tarjeta-informacion-acreditado:has(#premios-siguiente):has(> fieldset:not([hidden]) .premios-copa-cierre) {
+    max-width: 36rem;
+    text-align: center;
+
+    > fieldset:not([hidden]) {
+        max-inline-size: 30rem;
+        justify-self: center;
+        font-family: Georgia, serif;
+    }
+
+    :has(> .premios-copa-cierre) {
+        font-family: Georgia, serif;
+        font-size: clamp(1.5rem, 4vw, 2rem);
+    }
+
+    .premios-copa-cierre {
+        display: block;
+        width: clamp(6rem, 14vw, 8rem);
+        height: auto;
+        margin: 0 auto 0.75rem;
+    }
+
+    > #premios-siguiente {
+        grid-area: 3 / 1 / 4 / -1;
+        justify-self: center;
+        width: min(26rem, calc(100% - 2 * var(--espacio-tarjeta)));
+        box-sizing: border-box;
+        margin: 24px 0 var(--espacio-tarjeta);
+    }
+
+    #premios-progreso {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(0.5rem, 2.5vw, 1.5rem);
+        font-family: Georgia, serif;
+        font-size: clamp(1rem, 2.5vw, 1.35rem);
+    }
+
+    #premios-progreso::before,
+    #premios-progreso::after {
+        content: "";
+        flex: 0 1 clamp(1rem, 8vw, 4.5rem);
+        height: 1px;
+        background-color: currentColor;
+    }
+}
+
+/* Accesos a habitaciones y premios en Informaciones. */
+.pagina-informacion .cabecera-informacion > .acceso-seleccion-piezas {
+    align-items: center;
+    align-self: stretch;
+    gap: 8px;
+    padding-block-start: 12px;
+    text-align: center;
+}
+
+.pagina-informacion .cabecera-informacion > .acceso-seleccion-piezas
+    > :is(.boton-seleccionar-pieza, small) {
+    width: min(100%, 16rem);
+    min-width: 0;
+}
+
+.pagina-informacion .cabecera-informacion > .acceso-seleccion-piezas > small {
+    margin-top: 0;
+    text-align: center;
+}
+
+@media (min-width: 800px) {
+    .pagina-informacion .cabecera-informacion:has(
+        > .acceso-seleccion-piezas:not([hidden]) + .acceso-seleccion-piezas:not([hidden])
+    ) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        > :not(.acceso-seleccion-piezas) {
+            grid-column: 1 / -1;
+        }
+
+        > .acceso-seleccion-piezas:not([hidden]):has(+ .acceso-seleccion-piezas:not([hidden])) {
+            align-items: flex-end;
+            padding-inline-end: 0.75rem;
+        }
+
+        > .acceso-seleccion-piezas:not([hidden]) + .acceso-seleccion-piezas:not([hidden]) {
+            align-items: flex-start;
+            padding-inline-start: 0.75rem;
+        }
+    }
+}
+
+
+
+
+/* ==================================================
+   EXPORTACIÓN PDF DEL MAPA DE HABITACIONES
+   ================================================== */
+
+/* Botón de exportación */
+
+.pagina-piezas .acciones-mapa-piezas {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.pagina-piezas .boton-exportar-piezas {
+    padding: 10px 18px;
+    color: #ffffff;
+    background-color: var(--verde-profundo);
+    border: 1px solid var(--verde-profundo);
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.pagina-piezas .boton-exportar-piezas:hover {
+    background-color: var(--verde-intermedio);
+}
+
+.pagina-piezas .boton-exportar-piezas[hidden] {
+    display: none !important;
+}
+
+
+/* ==================================================
+   FORMATO DE IMPRESIÓN ADMINISTRATIVA
+   ================================================== */
+
+@media print {
+
+    @page {
+        size: A4 portrait;
+        margin: 8mm;
+    }
+
+    body.pagina-piezas:has(
+        #boton-exportar-piezas:not([hidden]):not(:disabled)
+    ) {
+        background: #ffffff !important;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    /* Ocultar elementos innecesarios */
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    :is(
+        .encabezado,
+        .cabecera-piezas,
+        .selector-participante-pieza,
+        #mensaje-seleccion-pieza,
+        .resumen-seleccion-pieza,
+        .volver-desde-piezas,
+        #boton-exportar-piezas,
+        .leyenda-piezas
+    ) {
+        display: none !important;
+    }
+
+    /* Contenedores principales */
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    :is(.contenido-piezas, .seccion-mapa-piezas) {
+        width: 100% !important;
+        max-width: none;
+        margin: 0;
+        padding: 0 !important;
+        background: #ffffff;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        overflow: visible;
+    }
+
+    /* Título del informe */
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    .seccion-mapa-piezas::before {
+        content: "CAMPAMENTO ICEC 2027";
+        display: block;
+        margin-bottom: 3mm;
+        color: #163a16;
+        text-align: center;
+        font-size: 18pt;
+        font-weight: 800;
+    }
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    .encabezado-mapa-piezas {
+        flex-direction: row;
+        align-items: center;
+        margin-bottom: 3mm;
+    }
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    #titulo-mapa-piezas {
+        font-size: 12pt;
+    }
+
+    /* Conservar las cinco columnas originales */
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    #mapa-piezas {
+        display: grid !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        gap: 2mm;
+        padding: 2mm;
+        background: #ffffff;
+        border: 1px solid #cccccc;
+        border-radius: 3mm;
+    }
+
+    /* Habitaciones */
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    .tarjeta-pieza {
+        min-height: 0 !important;
+        height: auto !important;
+        padding: 2mm !important;
+        opacity: 1 !important;
+        color: #222222 !important;
+        background: #ffffff !important;
+        border: 1px solid #999999 !important;
+        border-radius: 2mm;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        overflow: visible !important;
+    }
+
+    /* Colores según disponibilidad */
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    .tarjeta-pieza.habitacion-verde {
+        background: #edf6e9 !important;
+        border-color: #82a978 !important;
+    }
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    .tarjeta-pieza.habitacion-amarilla {
+        background: #fff5d9 !important;
+        border-color: #c9a44c !important;
+    }
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    .tarjeta-pieza.habitacion-roja {
+        background: #f9e6e6 !important;
+        border-color: #bd7777 !important;
+    }
+
+    /* Código de habitación */
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    .tarjeta-pieza .codigo-pieza {
+        min-width: 0;
+        min-height: 0;
+        padding: 1mm 2mm;
+        margin-bottom: 1mm;
+        background: #163a16 !important;
+        color: #ffffff !important;
+        font-size: 9pt;
+    }
+
+    /* Nombre de habitación */
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    .tarjeta-pieza .nombre-pieza {
+        margin-bottom: 1mm;
+        color: #163a16 !important;
+        font-size: 9pt;
+        line-height: 1.2;
+    }
+
+    /* Capacidad y disponibilidad */
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    .tarjeta-pieza :is(.capacidad-pieza, .estado-pieza) {
+        margin: 0 0 1mm;
+        padding: 0;
+        color: #333333 !important;
+        background: transparent !important;
+        font-size: 7.5pt;
+        line-height: 1.2;
+        white-space: normal;
+    }
+
+    /* Nombres de los ocupantes */
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    .tarjeta-pieza .lista-ocupantes-pieza {
+        display: flex !important;
+        flex-direction: column;
+        width: 100%;
+        gap: 1mm;
+        margin-top: 1mm;
+        padding: 1mm 0 0;
+        border-top: 1px solid #cccccc;
+        overflow: visible;
+        max-height: none;
+    }
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    .lista-ocupantes-pieza :is(strong, span) {
+        color: #222222 !important;
+        font-size: 8pt !important;
+        line-height: 1.2;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+    }
+
+    /* Habitaciones anchas */
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    .pieza-ancha {
+        grid-column: span 2 !important;
+    }
+
+    /* Pasillos */
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    .pasillo-mapa-piezas {
+        grid-column: 1 / -1 !important;
+        min-height: 7mm !important;
+        padding: 1mm;
+        background: #eeeeee !important;
+        color: #555555;
+        border-radius: 1mm;
+        font-size: 8pt;
+        break-inside: avoid;
+    }
+
+    /* Baño no utilizable */
+
+    .pagina-piezas:has(#boton-exportar-piezas:not([hidden]):not(:disabled))
+    .baño-piezas {
+        min-height: 0 !important;
+        padding: 2mm;
+        background: #eeeeee !important;
+        color: #555555;
+        font-size: 8pt;
+        break-inside: avoid;
+    }
+}
+
+/* ==================================================
+   BUSCADOR DE OCUPANTES DE HABITACIONES
+   ================================================== */
+
+.pagina-piezas .buscador-ocupantes-piezas {
+    margin-bottom: 24px;
+    padding: 18px 20px;
+    background-color: #f7f9f5;
+    border: 1px solid #d4dfce;
+    border-radius: 14px;
+}
+
+.pagina-piezas .buscador-ocupantes-piezas label {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--verde-profundo);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.pagina-piezas .campo-buscador-piezas {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pagina-piezas #buscar-ocupante-pieza {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 16px;
+    background-color: #ffffff;
+    border: 1px solid #b8c8b2;
+    border-radius: 9px;
+    font: inherit;
+    color: var(--texto);
+}
+
+.pagina-piezas #buscar-ocupante-pieza:focus {
+    outline: 3px solid rgba(59, 152, 51, 0.15);
+    border-color: var(--verde-principal);
+}
+
+.pagina-piezas #limpiar-busqueda-pieza {
+    min-height: 46px;
+    padding: 10px 20px;
+    background-color: var(--verde-profundo);
+    color: #ffffff;
+    border: 0;
+    border-radius: 9px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.pagina-piezas #limpiar-busqueda-pieza:hover {
+    background-color: var(--verde-intermedio);
+}
+
+/* Resultados de búsqueda */
+
+.pagina-piezas #resultado-busqueda-pieza {
+    display: grid;
+    gap: 8px;
+    color: var(--verde-profundo);
+    font-size: 0.9rem;
+}
+
+.pagina-piezas #resultado-busqueda-pieza:not(:empty) {
+    margin-top: 14px;
+}
+
+.pagina-piezas .resultado-ocupante-pieza {
+    padding: 10px 14px;
+    background-color: #ffffff;
+    border-left: 4px solid var(--verde-principal);
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+/* Resaltar habitación encontrada */
+
+.pagina-piezas .tarjeta-pieza.habitacion-encontrada {
+    outline: 3px solid #2563eb !important;
+    outline-offset: 2px;
+    opacity: 1 !important;
+}
+
+/* Atenuar habitaciones sin coincidencias */
+
+.pagina-piezas .tarjeta-pieza.habitacion-sin-coincidencia {
+    opacity: 0.45 !important;
+}
+
+/* Resaltar nombre encontrado */
+
+.pagina-piezas .ocupante-encontrado {
+    background-color: #ffe58a !important;
+    color: #251e17 !important;
+    font-weight: 800 !important;
+    border-radius: 4px;
+}
+
+/* Adaptación para celulares */
+
+@media screen and (max-width: 620px) {
+
+    .pagina-piezas .campo-buscador-piezas {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pagina-piezas #limpiar-busqueda-pieza {
+        width: 100%;
+    }
+}
+
+/* Mantener el PDF sin elementos de búsqueda */
+
+@media print {
+
+    .pagina-piezas .buscador-ocupantes-piezas {
+        display: none !important;
+    }
+
+    .pagina-piezas .tarjeta-pieza.habitacion-encontrada,
+    .pagina-piezas .tarjeta-pieza.habitacion-sin-coincidencia {
+        opacity: 1 !important;
+        outline: none !important;
+    }
+
+    .pagina-piezas .ocupante-encontrado {
+        background-color: transparent !important;
+        font-weight: normal !important;
+    }
+}
+
+/* ==================================================
+   COLORES PERMANENTES DE LAS HABITACIONES
+   ================================================== */
+
+@media screen {
+
+    /* Verde: habitación completamente disponible */
+
+    .pagina-piezas
+    .tarjeta-pieza.habitacion-verde:not(.pieza-bloqueada):not(.pieza-seleccionada) {
+        background-color: #eaf4e5;
+        border-color: #76a86a;
+    }
+
+    /* Amarillo: habitación parcialmente ocupada */
+
+    .pagina-piezas
+    .tarjeta-pieza.habitacion-amarilla:not(.pieza-bloqueada):not(.pieza-seleccionada) {
+        background-color: #fff5dc;
+        border-color: #c9a44c;
+    }
+
+    /* Rojo: habitación completa */
+
+    .pagina-piezas
+    .tarjeta-pieza.habitacion-roja:not(.pieza-bloqueada):not(.pieza-seleccionada) {
+        background-color: #f9e6e6;
+        border-color: #c97979;
+    }
+
+    /* Intensificar verde al pasar el mouse */
+
+    .pagina-piezas
+    .tarjeta-pieza.habitacion-verde:not(.pieza-bloqueada):not(.pieza-seleccionada):hover {
+        background-color: #c5e5b6;
+        border-color: #568e45;
+    }
+
+    /* Intensificar amarillo al pasar el mouse */
+
+    .pagina-piezas
+    .tarjeta-pieza.habitacion-amarilla:not(.pieza-bloqueada):not(.pieza-seleccionada):hover {
+        background-color: #ffe19a;
+        border-color: #b38b25;
+    }
+
+    /* Intensificar rojo al pasar el mouse */
+
+    .pagina-piezas
+    .tarjeta-pieza.habitacion-roja:not(.pieza-bloqueada):not(.pieza-seleccionada):hover {
+        background-color: #f3b9b9;
+        border-color: #b94e4e;
+    }
+
+    /* Mantener textos legibles durante el resaltado */
+
+    .pagina-piezas
+    .tarjeta-pieza:is(
+        .habitacion-verde,
+        .habitacion-amarilla,
+        .habitacion-roja
+    ):not(.pieza-bloqueada):not(.pieza-seleccionada):hover
+    :is(
+        .nombre-pieza,
+        .capacidad-pieza,
+        .estado-pieza,
+        .lista-ocupantes-pieza strong,
+        .lista-ocupantes-pieza span
+    ) {
+        color: #251e17;
+    }
+
+}
+
+/* ==================================================
+   ADMINISTRACIÓN — PREMIOS GLOBOS DE ORO
+   ================================================== */
+
+#premios-admin-datos .admin-panel {
+    margin-bottom: 24px;
+}
+
+/* Indicadores */
+
+#premios-admin-datos .admin-indicadores {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Controles de búsqueda y selección */
+
+#premios-admin-datos select,
+#premios-admin-datos input[type="search"] {
+    min-height: 42px;
+    padding: 10px 14px;
+    border: 1px solid #d2dacb;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #163a16;
+    font: inherit;
+    font-size: 0.88rem;
+}
+
+#premios-admin-datos select:focus,
+#premios-admin-datos input[type="search"]:focus {
+    outline: 2px solid #c4a254;
+    outline-offset: 2px;
+}
+
+#premios-admin-datos .admin-acciones {
+    align-items: center;
+    padding: 0 0 6px;
+}
+
+
+/* Botones de apertura y cierre */
+
+#premios-admin-abrir {
+    background: #237a38;
+    color: #ffffff;
+    border: 1px solid #17642b;
+}
+
+#premios-admin-abrir:not(:disabled):hover {
+    background: #2e9447;
+}
+
+#premios-admin-cerrar {
+    background: #fff3f1;
+    color: #a12626;
+    border: 1px solid #d9a7a0;
+}
+
+#premios-admin-cerrar:not(:disabled):hover {
+    background: #a12626;
+    color: #ffffff;
+}
+
+#premios-admin-abrir,
+#premios-admin-cerrar {
+    margin: 0 0 16px 24px;
+}
+
+
+/* Gráficos de resultados */
+
+#premios-admin-grafico {
+    max-height: 350px;
+    overflow-y: auto;
+    padding: 0 24px 20px;
+}
+
+#premios-admin-grafico:empty {
+    display: none;
+}
+
+.premios-admin-barra {
+    margin-bottom: 18px;
+}
+
+.premios-admin-barra-etiqueta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 7px;
+    font-size: 0.88rem;
+}
+
+.premios-admin-barra progress {
+    display: block;
+    width: 100%;
+    height: 14px;
+    appearance: none;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #e7ebe4;
+}
+
+.premios-admin-barra progress::-webkit-progress-bar {
+    background: #e7ebe4;
+    border-radius: 20px;
+}
+
+.premios-admin-barra progress::-webkit-progress-value {
+    background: #44784b;
+    border-radius: 20px;
+}
+
+.premios-admin-barra progress::-moz-progress-bar {
+    background: #44784b;
+    border-radius: 20px;
+}
+
+/* Destacar el primer resultado */
+
+.premios-admin-barra:first-child progress::-webkit-progress-value {
+    background: #c4a254;
+}
+
+.premios-admin-barra:first-child progress::-moz-progress-bar {
+    background: #c4a254;
+}
+
+/* Primer lugar y empates */
+
+#premios-admin-datos .premios-primer-lugar {
+    background: #fff4d1;
+    font-weight: 700;
+}
+
+#premios-admin-empate:not([hidden]) {
+    padding: 12px 16px;
+    margin: 0 24px 20px;
+    background: #fff3cd;
+    color: #78580a;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+
+/* Tablas compactas con desplazamiento interno */
+
+#premios-admin-datos .admin-tabla-contenedor {
+    max-height: 420px;
+    overflow: auto;
+    border-top: 1px solid #e5e9e1;
+}
+
+#premios-admin-datos .admin-tabla {
+    min-width: 560px;
+}
+
+#premios-admin-datos .admin-tabla th,
+#premios-admin-datos .admin-tabla td {
+    padding: 12px 16px;
+}
+
+#premios-admin-datos .admin-tabla thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #edf2e9;
+}
+
+
+/* Estados de participación */
+
+#premios-admin-datos .premios-voto-completado {
+    color: #237a38;
+    font-weight: 700;
+}
+
+#premios-admin-datos .premios-voto-pendiente {
+    color: #9a7015;
+    font-weight: 700;
+}
+
+
+/* Adaptación a teléfonos y tablets */
+
+@media (max-width: 900px) {
+
+    #premios-admin-datos .admin-indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+
+    #premios-admin-datos .admin-indicadores {
+        gap: 10px;
+    }
+
+    #premios-admin-datos .admin-indicador {
+        padding: 15px 12px;
+    }
+
+    #premios-admin-datos .admin-acciones {
+        width: 100%;
+    }
+
+    #premios-admin-datos select,
+    #premios-admin-datos input[type="search"] {
+        width: 100%;
+    }
+
+    #premios-admin-grafico {
+        padding: 0 16px 16px;
+    }
+
+    .premios-admin-barra-etiqueta {
+        font-size: 0.8rem;
+    }
+}
+
+/* ==================================================
+   PANEL ADMINISTRATIVO — PAGINACIÓN
+   ================================================== */
+
+#admin-paginacion:not([hidden]) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 20px 24px;
+    border-top: 1px solid #e4e8df;
+    background: #f8faf6;
+}
+
+.admin-paginacion-cantidad,
+.admin-paginacion-controles {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.admin-paginacion-cantidad label {
+    color: #163a16;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+#admin-registros-pagina {
+    min-height: 38px;
+    padding: 8px 12px;
+    border: 1px solid #d2dacb;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #163a16;
+    font: inherit;
+}
+
+#admin-paginacion-resumen {
+    color: #62675e;
+    font-size: 0.85rem;
+}
+
+#admin-pagina-actual {
+    color: #163a16;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+#admin-pagina-anterior,
+#admin-pagina-siguiente {
+    background: #ffffff;
+    color: #163a16;
+    border: 1px solid #b1c2aa;
+    transition: background 0.2s ease;
+}
+
+#admin-pagina-anterior:not(:disabled):hover,
+#admin-pagina-siguiente:not(:disabled):hover {
+    background: #163a16;
+    color: #ffffff;
+}
+
+#admin-paginacion[hidden] {
+    display: none;
+}
+
+/* Separación del acceso a Globos de Oro */
+
+#admin-datos > .admin-panel:first-child {
+    margin-bottom: 24px;
+}
+
+
+/* Adaptación a dispositivos móviles */
+
+@media (max-width: 650px) {
+
+    #admin-paginacion:not([hidden]) {
+        flex-direction: column;
+        justify-content: center;
+        padding: 16px;
+        gap: 14px;
+    }
+
+    .admin-paginacion-controles {
+        justify-content: center;
+        width: 100%;
+        gap: 8px;
+    }
+
+    #admin-pagina-anterior,
+    #admin-pagina-siguiente {
+        font-size: 0.78rem;
+        padding: 8px 12px;
+    }
+
+    #admin-pagina-actual {
+        font-size: 0.78rem;
+    }
+}
+/* ==================================================
+   GLOBOS DE ORO — CONTROL DE VISIBILIDAD
+   ================================================== */
+
+#acceso-premios[hidden],
+[data-premios-acceso][hidden] {
+    display: none !important;
+}
+
+/* ==================================================
+   INICIO — CARRUSEL DE PORTADA
+   ================================================== */
+
+#carrusel-portada {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    overflow: hidden;
+}
+
+#carrusel-portada-pista {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    transform: translateX(0);
+}
+
+#carrusel-portada.premios-disponibles
+#carrusel-portada-pista {
+    transition: transform 0.5s ease;
+}
+
+#portada-campamento {
+    display: block;
+    flex: 0 0 100%;
+    align-self: center;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    margin: 0;
+}
+
+#portada-premios[hidden],
+#navegacion-portada[hidden] {
+    display: none !important;
+}
+
+
+/* ==================================================
+   DIAPOSITIVA — PREMIOS GLOBOS DE ORO
+   ================================================== */
+
+#portada-premios {
+    position: relative;
+    display: flex;
+    flex: 0 0 100%;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    background: #102719;
+    color: #ffffff;
+}
+
+.portada-premios-imagen {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.portada-premios::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        90deg,
+        rgba(9, 24, 14, 0.92),
+        rgba(9, 24, 14, 0.65) 35%,
+        rgba(9, 24, 14, 0.05) 80%
+    );
+}
+
+.portada-premios-contenido {
+    position: relative;
+    z-index: 1;
+    width: min(620px, 80%);
+    margin-left: clamp(60px, 8vw, 150px);
+    padding: 20px 0 65px;
+    color: #ffffff;
+}
+
+.portada-premios-contenido p:first-child {
+    color: #e5c879;
+    font-size: clamp(13px, 1.5vw, 20px);
+    font-weight: 700;
+}
+
+.portada-premios-contenido h2 {
+    margin: 12px 0;
+    color: #e5c879;
+    font-size: clamp(32px, 5vw, 90px);
+    line-height: 1.05;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
+}
+
+.portada-premios-contenido p {
+    font-size: clamp(15px, 1.8vw, 25px);
+}
+
+
+/* Botón de acceso a la votación */
+
+.portada-premios-boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+    padding: 12px 24px;
+    border: 1px solid #d6b45c;
+    border-radius: 8px;
+    background: #e5c879;
+    color: #163a16;
+    font: inherit;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.portada-premios-boton:hover {
+    background: #f4dfa3;
+}
+
+
+/* ==================================================
+   NAVEGACIÓN DEL CARRUSEL
+   ================================================== */
+
+#navegacion-portada {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+}
+
+#navegacion-portada button {
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+
+/* Flechas laterales */
+
+#navegacion-portada > :is(
+    #portada-anterior,
+    #portada-siguiente
+) {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #e5c879;
+    border-radius: 50%;
+    background: rgba(14, 33, 19, 0.92);
+    color: #e5c879;
+    font-size: 0;
+}
+
+#navegacion-portada > :is(
+    #portada-anterior,
+    #portada-siguiente
+)::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: translate(-65%, -50%) rotate(45deg);
+}
+
+#navegacion-portada > #portada-anterior::before {
+    transform: translate(-35%, -50%) rotate(-135deg);
+}
+
+#portada-anterior {
+    left: clamp(8px, 2vw, 24px);
+}
+
+#portada-siguiente {
+    right: clamp(8px, 2vw, 24px);
+}
+
+#navegacion-portada > :is(
+    #portada-anterior,
+    #portada-siguiente
+):hover {
+    background: #e5c879;
+    color: #163a16;
+}
+
+
+/* Indicadores inferiores */
+
+.carrusel-portada-puntos {
+    position: absolute;
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(14, 33, 19, 0.88);
+}
+
+.carrusel-portada-puntos > button[data-portada-indice] {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at center,
+        #d6ccb6 5px,
+        transparent 6px
+    );
+    font-size: 0;
+}
+
+.carrusel-portada-puntos >
+button[data-portada-indice][aria-pressed="true"] {
+    background: radial-gradient(
+        circle at center,
+        #e5c879 6px,
+        transparent 7px
+    );
+}
+
+
+/* Pausar o reanudar */
+
+#portada-pausar {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #e5c879;
+    font-size: 15px;
+}
+
+#portada-pausar:hover {
+    background: #e5c879;
+    color: #163a16;
+}
+
+#navegacion-portada button:focus-visible,
+.portada-premios-boton:focus-visible,
+.cerrar-modal-premios:focus-visible {
+    outline: 3px solid #e5c879;
+    outline-offset: 3px;
+}
+
+
+/* ==================================================
+   MODAL — PREMIOS GLOBOS DE ORO
+   ================================================== */
+
+.modal-premios {
+    position: fixed;
+    inset: 0;
+    width: min(520px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 32px;
+    overflow-y: auto;
+    border: 2px solid #d6b45c;
+    border-radius: 20px;
+    background: #102719;
+    color: #ffffff;
+    text-align: center;
+    box-shadow: 0 12px 50px rgba(0, 0, 0, 0.5);
+}
+
+.modal-premios:not([open]) {
+    display: none;
+}
+
+.modal-premios::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+}
+
+.cerrar-modal-premios {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.5);
+    color: #ffffff;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.modal-premios-trofeo {
+    display: block;
+    width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.modal-premios h2 {
+    margin: 18px 0;
+    color: #e5c879;
+    font-size: 2rem;
+}
+
+.modal-premios p {
+    line-height: 1.6;
+}
+
+
+/* ==================================================
+   ADAPTACIÓN A DISPOSITIVOS MÓVILES
+   ================================================== */
+
+@media (max-width: 900px) {
+
+    #carrusel-portada.premios-disponibles
+    #carrusel-portada-pista {
+        min-height: 340px;
+        background: #163a16;
+    }
+}
+
+@media (max-width: 700px) {
+
+    #portada-premios {
+        justify-content: center;
+    }
+
+    .portada-premios::after {
+        background: rgba(9, 24, 14, 0.70);
+    }
+
+    .portada-premios-contenido {
+        width: 80%;
+        margin: 0;
+        padding: 24px 0 65px;
+        text-align: center;
+    }
+
+    .portada-premios-contenido h2 {
+        font-size: clamp(30px, 8vw, 50px);
+    }
+
+    .portada-premios-boton {
+        padding: 10px 16px;
+        font-size: 0.9rem;
+    }
+
+    #navegacion-portada > :is(
+        #portada-anterior,
+        #portada-siguiente
+    ) {
+        width: 32px;
+        height: 32px;
+    }
+
+    .modal-premios {
+        padding: 24px 18px;
+    }
+}
+
+
+/* Respetar preferencias de accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #carrusel-portada.premios-disponibles
+    #carrusel-portada-pista,
+    .portada-premios-boton {
+        transition: none;
+    }
+}
+/* ==========================================
+   DISTRIBUCIÓN DE ENFERMERÍA
+   ========================================== */
+
+/* Centrar Enfermería en la vista de participantes */
+@media screen and (min-width: 981px) {
+    .pagina-piezas #mapa-piezas:not(:has(#separador-piezas-privadas))
+    > #bloque-enfermeria {
+        grid-column: 3;
+    }
+}
+
+/* Organizar verticalmente en tabletas y celulares */
+@media screen and (max-width: 980px) {
+    .pagina-piezas #mapa-piezas > #bloque-enfermeria,
+    .pagina-piezas #mapa-piezas > [data-codigo="E1"],
+    .pagina-piezas #mapa-piezas > [data-codigo="E2"] {
+        grid-column: 1 / -1;
+    }
+}

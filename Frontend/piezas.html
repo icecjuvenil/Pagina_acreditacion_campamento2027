@@ -204,68 +204,59 @@
                     Piezas disponibles
                 </h2>
 
-                <span id="contador-piezas-disponibles">
-                    17 piezas
-                </span>
+                <div class="acciones-mapa-piezas">
+
+    <span id="contador-piezas-disponibles">
+        17 piezas
+    </span>
+
+    <button
+        type="button"
+        id="boton-exportar-piezas"
+        class="boton-exportar-piezas"
+        hidden
+        disabled>
+
+        Exportar PDF
+
+    </button>
+
+</div>
 
             </div>
 
-            <!-- RESUMEN DE ALOJAMIENTO ADMINISTRATIVO -->
+<!-- Buscador de ocupantes de habitaciones -->
 
-<section
-    id="resumen-alojamiento-admin"
-    class="resumen-alojamiento-admin"
-    aria-labelledby="titulo-resumen-alojamiento"
-    hidden>
+<div class="buscador-ocupantes-piezas" hidden>
 
-    <h3 id="titulo-resumen-alojamiento">
-        Resumen de alojamiento
-    </h3>
+    <label for="buscar-ocupante-pieza">
+        Buscar participante
+    </label>
 
-    <div class="indicadores-alojamiento">
+    <div class="campo-buscador-piezas">
 
-        <div class="indicador-alojamiento indicador-total">
-            <span>Total de asistentes</span>
-            <strong id="alojamiento-total">—</strong>
-        </div>
+        <input
+            type="search"
+            id="buscar-ocupante-pieza"
+            placeholder="Escribe un nombre o apellido..."
+            autocomplete="off">
 
-        <div class="indicador-alojamiento indicador-asignados">
-            <span>Con habitación</span>
-            <strong id="alojamiento-asignados">—</strong>
-        </div>
+        <button
+            type="button"
+            id="limpiar-busqueda-pieza">
 
-        <div class="indicador-alojamiento indicador-pendientes">
-            <span>Sin habitación</span>
-            <strong id="alojamiento-pendientes">—</strong>
-        </div>
+            Limpiar
+
+        </button>
 
     </div>
 
-    <div class="avance-alojamiento">
-
-        <div class="encabezado-avance-alojamiento">
-            <span>Avance de asignaciones</span>
-            <strong id="alojamiento-porcentaje">—</strong>
-        </div>
-
-        <progress
-            id="alojamiento-progreso"
-            aria-label="Avance de asignaciones"
-            max="100"
-            value="0">
-        </progress>
-
+    <div
+        id="resultado-busqueda-pieza"
+        aria-live="polite">
     </div>
 
-    <p
-        id="alojamiento-discrepancia"
-        class="aviso-discrepancia-alojamiento"
-        role="status"
-        hidden>
-    </p>
-
-</section>
-
+</div>
             <!-- ==================================================
                  DISTRIBUCIÓN DE LAS PIEZAS
                  ================================================== -->
@@ -819,6 +810,16 @@
                     </span>
 
                 </button>
+
+                <!-- Enfermería -->
+<div
+    id="bloque-enfermeria"
+    class="baño-piezas"
+    aria-label="Enfermería">
+
+    Enfermería
+
+</div>
 
             </div>
             <!-- Fin de #mapa-piezas -->

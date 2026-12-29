@@ -44,6 +44,30 @@ document.addEventListener("DOMContentLoaded", async () => {
         return;
     }
 
+    // Adaptar el menú de Inicio cuando existe una sesión activa.
+const esPaginaInicio = menuPrincipal.querySelector(
+    'a[href="index.html"][aria-current="page"]'
+);
+
+if (esPaginaInicio) {
+
+    const enlaceLogin = menuPrincipal.querySelector(
+        ".boton-iniciar-sesion"
+    );
+
+    const enlaceAcreditacion = menuPrincipal.querySelector(
+        ".boton-menu-acreditacion"
+    );
+
+    if (enlaceLogin) {
+        enlaceLogin.textContent = "Informaciones";
+        enlaceLogin.href = "informacion.html";
+    }
+
+    if (enlaceAcreditacion) {
+        enlaceAcreditacion.hidden = true;
+    }
+}
     // Estilos del menú.
     const estilos = document.createElement("style");
 
@@ -173,9 +197,17 @@ botonPerfil.textContent =
         enlace.href = destino;
         enlace.textContent = texto;
         menu.appendChild(enlace);
+
+    return enlace;
     }
 
+    
+
     // Acceso a la página Mi perfil.
+    
+    agregarEnlace("Inicio", "index.html");
+   
+
 agregarEnlace(
     "Mi perfil",
     "perfil.html"
@@ -192,6 +224,16 @@ if (usuario.rol === "ADMINISTRADOR") {
         "Informaciones",
         "informacion.html"
     );
+
+     const enlacePremios = agregarEnlace(
+    "🏆 Globos de Oro",
+    "premios.html"
+);
+
+enlacePremios.setAttribute("data-premios-acceso", "");
+enlacePremios.hidden = true;
+
+   
 
     agregarEnlace(
         "Habitaciones",
@@ -285,5 +327,20 @@ if (usuario.rol === "ADMINISTRADOR") {
     });
 
     perfil.append(botonPerfil, menu);
-    menuPrincipal.appendChild(perfil);
+menuPrincipal.appendChild(perfil);
+
+// Actualizar el acceso a Globos de Oro.
+if (window.ICECPremios) {
+
+    window.ICECPremios.actualizarAccesos();
+
+} else {
+
+    const scriptPremios = document.createElement("script");
+
+    scriptPremios.src = "premios-acceso.js";
+
+    document.head.appendChild(scriptPremios);
+}
+
 });

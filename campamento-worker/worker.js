@@ -17,6 +17,14 @@ import { manejarAcompanantes } from "./acompanantes-api.js";
 import { manejarBeneficioLider } from "./lideres-api.js";
 import { manejarComprobantes } from "./comprobantes-api.js";
 import { manejarResumen } from "./resumen-api.js";
+import {
+    manejarPremiosNominados,
+    manejarPremiosEstado,
+    manejarPremiosVotar,
+    manejarPremiosResultadosAdmin,
+    manejarPremiosConfiguracionAdmin,
+    manejarPremiosEstadoPublico
+} from "./premios-api.js";
 import { manejarPagosAdmin } from "./admin-api.js";
 import { manejarValidacionPagoAdmin } from "./admin-validacion-api.js";
 import { manejarComprobanteEfectivoAdmin } from "./admin-efectivo-api.js";
@@ -1718,7 +1726,92 @@ async function manejarSolicitud(request, env) {
       }
     );
   }
+  // ==========================================
+// PREMIOS GLOBOS DE ORO - NOMINADOS
+// ==========================================
 
+if (url.pathname === "/api/premios/nominados") {
+    return manejarPremiosNominados(
+        request,
+        env,
+        {
+            usuarioDeSesion,
+            ORIGENES_PERMITIDOS
+        }
+    );
+}
+// ==========================================
+// PREMIOS GLOBOS DE ORO - ESTADO
+// ==========================================
+
+if (url.pathname === "/api/premios/estado") {
+    return manejarPremiosEstado(
+        request,
+        env,
+        {
+            usuarioDeSesion,
+            ORIGENES_PERMITIDOS
+        }
+    );
+}
+// ==========================================
+// PREMIOS GLOBOS DE ORO - ESTADO PÚBLICO
+// ==========================================
+
+if (url.pathname === "/api/premios/estado-publico") {
+    return manejarPremiosEstadoPublico(
+        request,
+        env,
+        {
+            ORIGENES_PERMITIDOS
+        }
+    );
+}
+
+// ==========================================
+// PREMIOS GLOBOS DE ORO - REGISTRAR VOTOS
+// ==========================================
+
+if (url.pathname === "/api/premios/votar") {
+    return manejarPremiosVotar(
+        request,
+        env,
+        {
+            usuarioDeSesion,
+            ORIGENES_PERMITIDOS
+        }
+    );
+}
+
+// ==========================================
+// PREMIOS GLOBOS DE ORO - RESULTADOS ADMIN
+// ==========================================
+
+if (url.pathname === "/api/admin/premios/resultados") {
+    return manejarPremiosResultadosAdmin(
+        request,
+        env,
+        {
+            usuarioDeSesion,
+            ORIGENES_PERMITIDOS
+        }
+    );
+}
+
+// ==========================================
+// PREMIOS GLOBOS DE ORO - CONFIGURACIÓN ADMIN
+// ==========================================
+
+if (url.pathname === "/api/admin/premios/configuracion") {
+    return manejarPremiosConfiguracionAdmin(
+        request,
+        env,
+        {
+            usuarioDeSesion,
+            ORIGENES_PERMITIDOS
+        }
+    );
+}
     // ==========================================
   // COMPROBANTES DE TRANSFERENCIA
   // ==========================================

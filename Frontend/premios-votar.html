@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Configuración de la página y estilos compartidos del campamento. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Votar | Premios Globos de Oro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="premios-votar.js" defer></script>
+</head>
+<body class="pagina-informacion">
+
+    <!-- Encabezado con el logo oficial y el regreso a la portada. -->
+    <header class="encabezado">
+        <a href="premios.html" class="marca">
+            <img src="Logos/logo-elegidos.png" alt="Elegidos ICEC Juvenil">
+            <span>ICEC Juvenil</span>
+        </a>
+
+        <nav class="menu-principal" aria-label="Navegación de Premios">
+            <a href="premios.html">Volver a la portada</a>
+        </nav>
+    </header>
+
+    <main class="contenido-informacion">
+
+        <!-- Selección de la persona que emitirá sus propios votos. -->
+        <section id="premios-elegir-votante"
+            class="tarjeta-informacion-acreditado"
+            aria-labelledby="titulo-elegir-votante"
+            hidden>
+
+            <h1 id="titulo-elegir-votante">¿Quién va a votar?</h1>
+
+            <label for="premios-votante">Selecciona una persona</label>
+        <select id="premios-votante" required>
+            <option value="" selected disabled>Selecciona una persona</option>
+        </select>
+
+        <button type="button" id="premios-empezar" disabled>Empezar</button>
+        </section>
+
+        <!-- Aquí se mostrará la pregunta actual de la votación. -->
+        <section class="tarjeta-informacion-acreditado"
+                 aria-labelledby="titulo-pregunta">
+            <!-- Franja superior con el avance y el nombre del premio. -->
+            <header class="premios-cabecera-pregunta">
+                <p id="premios-progreso">Pregunta 1 de 10</p>
+                <h1 id="titulo-pregunta">Ya viene en camino</h1>
+            </header>
+
+            <fieldset>
+                <legend>
+    ¿Quién es el que siempre llega tarde?
+</legend>
+
+                <!-- Lista de nominados para la prueba local. Permite elegir una sola persona. -->
+
+                <label for="buscar-nominado">Buscar por nombre</label>
+                <input type="search" id="buscar-nominado" autocomplete="off">
+                <label for="nominado">Elige a una persona</label>
+
+            <!-- Listado dinámico de nominados desde D1 -->
+<select id="nominado" name="nominado" required>
+    <option value="" selected disabled>
+        Selecciona un nominado
+    </option>
+</select>
+
+
+            </fieldset>
+
+            <!-- Se activará cuando conectemos el cambio de pregunta. -->
+            <button type="button" id="premios-siguiente" disabled>Siguiente</button>
+            <button type="button" id="premios-anterior" hidden>Anterior</button>
+        </section>
+
+    </main>
+</body>
+</html>
