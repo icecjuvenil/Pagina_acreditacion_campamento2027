@@ -9775,3 +9775,143 @@ button[data-portada-indice][aria-pressed="true"] {
         grid-column: 1 / -1;
     }
 }
+
+/* ==========================================
+   RESUMEN ADMINISTRATIVO DE ALOJAMIENTO
+   ========================================== */
+
+.pagina-piezas .resumen-alojamiento-admin {
+    padding: 20px;
+    margin-bottom: 22px;
+    background: #f5f7f1;
+    border: 1px solid rgba(22, 58, 22, 0.15);
+    border-radius: 14px;
+}
+
+.pagina-piezas .resumen-alojamiento-admin[hidden],
+.pagina-piezas .aviso-discrepancia-alojamiento[hidden] {
+    display: none !important;
+}
+
+.pagina-piezas .resumen-alojamiento-admin h3 {
+    margin: 0 0 16px;
+    color: #163a16;
+    font-size: 1.1rem;
+}
+
+.pagina-piezas .indicadores-alojamiento {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.pagina-piezas .indicador-alojamiento {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px;
+    border: 1px solid;
+    border-radius: 12px;
+}
+
+.pagina-piezas .indicador-alojamiento span {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.pagina-piezas .indicador-alojamiento strong {
+    font-size: 2rem;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.pagina-piezas .indicador-total {
+    background: #ffffff;
+    border-color: #d5dfd1;
+    color: #163a16;
+}
+
+.pagina-piezas .indicador-asignados {
+    background: #e8f3e8;
+    border-color: #b4d2b0;
+    color: #285c30;
+}
+
+.pagina-piezas .indicador-pendientes {
+    background: #fff3d8;
+    border-color: #dbc38a;
+    color: #805f20;
+}
+
+/* Barra de progreso */
+
+.pagina-piezas .avance-alojamiento {
+    margin-top: 18px;
+}
+
+.pagina-piezas .encabezado-avance-alojamiento {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    color: #163a16;
+    font-size: 0.9rem;
+}
+
+.pagina-piezas #alojamiento-progreso {
+    display: block;
+    width: 100%;
+    height: 10px;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #dce4d9;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.pagina-piezas #alojamiento-progreso::-webkit-progress-bar {
+    background: #dce4d9;
+    border-radius: 20px;
+}
+
+.pagina-piezas #alojamiento-progreso::-webkit-progress-value {
+    background: #34734b;
+    border-radius: 20px;
+}
+
+.pagina-piezas #alojamiento-progreso::-moz-progress-bar {
+    background: #34734b;
+    border-radius: 20px;
+}
+
+/* Advertencia de discrepancias */
+
+.pagina-piezas .aviso-discrepancia-alojamiento {
+    margin: 14px 0 0;
+    padding: 12px;
+    background: #fff3d8;
+    border: 1px solid #dbc38a;
+    border-radius: 8px;
+    color: #805f20;
+    font-size: 0.85rem;
+}
+
+/* Adaptación para celulares */
+
+@media screen and (max-width: 620px) {
+    .pagina-piezas .indicadores-alojamiento {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Conservar el resumen al exportar PDF */
+
+@media print {
+    .pagina-piezas .resumen-alojamiento-admin {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+}

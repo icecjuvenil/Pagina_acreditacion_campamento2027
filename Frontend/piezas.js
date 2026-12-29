@@ -346,6 +346,83 @@ if (resumenInscripcion.esAdministrador === true) {
             );
         }
 
+// ==========================================
+// MOSTRAR RESUMEN DE ALOJAMIENTO ADMINISTRATIVO
+// ==========================================
+
+const resumenAlojamiento = datos.resumenAlojamiento;
+
+const panelAlojamiento = document.getElementById(
+    "resumen-alojamiento-admin"
+);
+
+if (panelAlojamiento && resumenAlojamiento) {
+
+    const {
+        totalAsistentes,
+        conHabitacion,
+        sinHabitacion,
+        cuposOcupados
+    } = resumenAlojamiento;
+
+    const valoresValidos = [
+        totalAsistentes,
+        conHabitacion,
+        sinHabitacion,
+        cuposOcupados
+    ].every(valor =>
+        Number.isSafeInteger(valor) && valor >= 0
+    );
+
+    if (
+        valoresValidos &&
+        conHabitacion + sinHabitacion === totalAsistentes
+    ) {
+
+        const porcentaje = totalAsistentes > 0
+            ? Math.round(
+                (conHabitacion / totalAsistentes) * 100
+            )
+            : 0;
+
+        document.getElementById(
+            "alojamiento-total"
+        ).textContent = totalAsistentes;
+
+        document.getElementById(
+            "alojamiento-asignados"
+        ).textContent = conHabitacion;
+
+        document.getElementById(
+            "alojamiento-pendientes"
+        ).textContent = sinHabitacion;
+
+        document.getElementById(
+            "alojamiento-porcentaje"
+        ).textContent = `${porcentaje}%`;
+
+        document.getElementById(
+            "alojamiento-progreso"
+        ).value = porcentaje;
+
+        const aviso = document.getElementById(
+            "alojamiento-discrepancia"
+        );
+
+        if (aviso) {
+            aviso.hidden = cuposOcupados === conHabitacion;
+
+            aviso.textContent = aviso.hidden
+                ? ""
+                : `Atención: existen ${cuposOcupados} cupos ocupados ` +
+                  `y ${conHabitacion} asistentes contabilizados ` +
+                  `con habitación. Revisa las reservas especiales.`;
+        }
+
+        panelAlojamiento.hidden = false;
+    }
+}
+
         let disponibles = 0;
 
         for (const habitacion of datos.habitaciones) {

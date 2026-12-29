@@ -225,6 +225,62 @@
 
             </div>
 
+<!-- RESUMEN DE ALOJAMIENTO ADMINISTRATIVO -->
+
+<section
+    id="resumen-alojamiento-admin"
+    class="resumen-alojamiento-admin"
+    aria-labelledby="titulo-resumen-alojamiento"
+    hidden>
+
+    <h3 id="titulo-resumen-alojamiento">
+        Resumen de alojamiento
+    </h3>
+
+    <div class="indicadores-alojamiento">
+
+        <div class="indicador-alojamiento indicador-total">
+            <span>Total de asistentes</span>
+            <strong id="alojamiento-total">—</strong>
+        </div>
+
+        <div class="indicador-alojamiento indicador-asignados">
+            <span>Con habitación</span>
+            <strong id="alojamiento-asignados">—</strong>
+        </div>
+
+        <div class="indicador-alojamiento indicador-pendientes">
+            <span>Sin habitación</span>
+            <strong id="alojamiento-pendientes">—</strong>
+        </div>
+
+    </div>
+
+    <div class="avance-alojamiento">
+
+        <div class="encabezado-avance-alojamiento">
+            <span>Avance de asignaciones</span>
+            <strong id="alojamiento-porcentaje">—</strong>
+        </div>
+
+        <progress
+            id="alojamiento-progreso"
+            aria-label="Avance de asignaciones"
+            max="100"
+            value="0">
+        </progress>
+
+    </div>
+
+    <p
+        id="alojamiento-discrepancia"
+        class="aviso-discrepancia-alojamiento"
+        role="status"
+        hidden>
+    </p>
+
+</section>
+
 <!-- Buscador de ocupantes de habitaciones -->
 
 <div class="buscador-ocupantes-piezas" hidden>
