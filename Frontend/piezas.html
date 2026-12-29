@@ -249,10 +249,22 @@
             <strong id="alojamiento-asignados">—</strong>
         </div>
 
-        <div class="indicador-alojamiento indicador-pendientes">
-            <span>Sin habitación</span>
-            <strong id="alojamiento-pendientes">—</strong>
-        </div>
+        <button
+    type="button"
+    id="boton-alojamiento-pendientes"
+    class="indicador-alojamiento indicador-pendientes"
+    aria-expanded="false"
+    aria-controls="panel-alojamiento-pendientes"
+    disabled>
+
+    <span>Sin habitación</span>
+    <strong id="alojamiento-pendientes">—</strong>
+
+    <span class="accion-ver-pendientes">
+        Ver asistentes ▾
+    </span>
+
+</button>
 
     </div>
 
@@ -272,6 +284,20 @@
 
     </div>
 
+
+    <div
+    id="panel-alojamiento-pendientes"
+    class="panel-alojamiento-pendientes"
+    hidden>
+
+    <h4>Asistentes sin habitación asignada</h4>
+
+    <ol
+        id="lista-alojamiento-pendientes"
+        class="lista-alojamiento-pendientes">
+    </ol>
+
+</div>
     <p
         id="alojamiento-discrepancia"
         class="aviso-discrepancia-alojamiento"

@@ -531,6 +531,16 @@ if (usuario.rol === "ADMINISTRADOR") {
             COALESCE(SUM(asignada), 0) AS con_habitacion,
             COUNT(*) - COALESCE(SUM(asignada), 0) AS sin_habitacion,
 
+            COALESCE(
+    JSON_GROUP_ARRAY(
+        JSON_OBJECT(
+            'nombre', nombre_completo,
+            'tipo', tipo
+        )
+    ) FILTER (WHERE asignada = 0),
+    '[]'
+) AS pendientes_detalle,
+
             (
                 SELECT COUNT(*)
                 FROM asignaciones_habitaciones ah
@@ -552,6 +562,9 @@ if (usuario.rol === "ADMINISTRADOR") {
         totalAsistentes: Number(resumen.total_asistentes),
         conHabitacion: Number(resumen.con_habitacion),
         sinHabitacion: Number(resumen.sin_habitacion),
+        pendientesDetalle: JSON.parse(
+    resumen.pendientes_detalle || "[]"
+),
         cuposOcupados: Number(resumen.cupos_ocupados)
     };
 }

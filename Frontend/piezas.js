@@ -419,6 +419,94 @@ if (panelAlojamiento && resumenAlojamiento) {
                   `con habitación. Revisa las reservas especiales.`;
         }
 
+// ==========================================
+// LISTADO DE ASISTENTES SIN HABITACIÓN
+// ==========================================
+
+const botonPendientes = document.getElementById(
+    "boton-alojamiento-pendientes"
+);
+
+const panelPendientes = document.getElementById(
+    "panel-alojamiento-pendientes"
+);
+
+const listaPendientes = document.getElementById(
+    "lista-alojamiento-pendientes"
+);
+
+const detallePendientes = resumenAlojamiento.pendientesDetalle;
+
+if (
+    botonPendientes &&
+    panelPendientes &&
+    listaPendientes &&
+    Array.isArray(detallePendientes) &&
+    detallePendientes.length === sinHabitacion
+) {
+
+    listaPendientes.replaceChildren();
+
+    const pendientesOrdenados = [...detallePendientes].sort(
+        (a, b) => a.nombre.localeCompare(
+            b.nombre,
+            "es",
+            { sensitivity: "base" }
+        )
+    );
+
+    pendientesOrdenados.forEach(persona => {
+
+        const elemento = document.createElement("li");
+
+        const nombre = document.createElement("span");
+        nombre.textContent = persona.nombre;
+
+        const tipo = document.createElement("small");
+
+        tipo.textContent = persona.tipo === "acompanante"
+            ? "Acompañante"
+            : "Titular";
+
+        elemento.append(nombre, tipo);
+        listaPendientes.appendChild(elemento);
+
+    });
+
+    if (pendientesOrdenados.length === 0) {
+
+        const elemento = document.createElement("li");
+        elemento.textContent = "Todos los asistentes tienen habitación.";
+        listaPendientes.appendChild(elemento);
+
+    }
+
+    botonPendientes.disabled = false;
+
+    botonPendientes.addEventListener("click", () => {
+
+        const desplegado = panelPendientes.hidden;
+
+        panelPendientes.hidden = !desplegado;
+
+        botonPendientes.setAttribute(
+            "aria-expanded",
+            String(desplegado)
+        );
+
+        const etiqueta = botonPendientes.querySelector(
+            ".accion-ver-pendientes"
+        );
+
+        if (etiqueta) {
+            etiqueta.textContent = desplegado
+                ? "Ocultar asistentes ▴"
+                : "Ver asistentes ▾";
+        }
+
+    });
+}
+
         panelAlojamiento.hidden = false;
     }
 }
